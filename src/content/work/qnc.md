@@ -2,7 +2,7 @@
 kind: case
 title: "QNC"
 kicker: "Quantum ML research · Geometry conservation in VQCs"
-hook: "A journal paper, in minor revision, proving that a variational quantum classifier only rotates its encoded states, and showing where neural collapse can still appear: in the measured outputs."
+hook: "A paper submitted to Expert Systems with Applications (Elsevier), proving that a variational quantum classifier only rotates its encoded states, and showing where neural collapse can still appear: in the measured outputs."
 year: 2026
 order: 2
 specimen: qnc
@@ -23,7 +23,7 @@ pipeline:
   - { name: "Measure collapse", detail: "NC1 of the measured outputs against 2000 untrained circuits per data seed" }
   - { name: "Hardware run", detail: "A trained circuit run on two IBM quantum processors" }
 next:
-  - "Revision: the paper is in minor revision, and the code will be released on acceptance."
+  - "Submission: the paper is submitted to Expert Systems with Applications (Elsevier), and the code will be released on acceptance."
   - "Follow-up: confidence-controlled Pauli-path simulation for VQC training, which is in progress."
   - "Scale: the evidence covers 4, 6 and 8 qubits, so larger circuits are the next place to test geometry conservation."
 ---
@@ -44,7 +44,7 @@ The classifiers are built in PennyLane and trained on MNIST and Fashion-MNIST (t
 
 Collapse appears in the measured outputs. Their within-class variability (NC1) ends below **all 2000 untrained circuits** per data seed, and a small circuit reaches **0.937** test accuracy on MNIST and **0.920** on Fashion-MNIST, comparable to classical baselines.
 
-The paper is "Geometry Conservation in Variational Quantum Classifiers and Where Neural Collapse Can Appear". I am first author, with Puja S Prasad (corresponding author), Pankaj Kumar and Partha Pratim Roy. It is a journal paper in minor revision, and the code will be released on acceptance.
+The paper is "Geometry Conservation in Variational Quantum Classifiers and Where Neural Collapse Can Appear". I am first author, with Puja S Prasad (corresponding author), Pankaj Kumar and Partha Pratim Roy. It is submitted to Expert Systems with Applications (Elsevier), and the code will be released on acceptance.
 
 ## What I took from it
 

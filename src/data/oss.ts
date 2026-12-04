@@ -1,5 +1,5 @@
 // Upstream PRs, status-tagged exactly as 29-10-26/Open Source Contributions.md.
-// Stars from that file's §1 recount (2026-11-25; brozzler 2026-11-26); projects under 1K show the exact §8 count. Never write "rejected".
+// Stars from that file's §1 recount (2026-12-04); projects under 1K show the exact §8 count. Never write "rejected".
 
 export type Status = 'Merged' | 'Open' | 'Closed-Unmerged';
 
@@ -14,22 +14,22 @@ export interface PR {
   top?: true;
 }
 
-export const ossStats = { contributions: 80, merged: 76, credited: 4, projects: 50, stars: '526K+' };
+export const ossStats = { contributions: 92, merged: 88, credited: 4, projects: 58, stars: '538K+' };
 
 const gh = (repo: string, n: number) => `https://github.com/${repo}/pull/${n}`;
 
 export const merged: PR[] = [
-  { project: 'PyTorch', stars: '105.7K', n: '#199953', href: gh('pytorch/pytorch', 199953), what: 'SGD rejects NaN lr, momentum and weight_decay at construction instead of silently training on NaN.', area: 'ML', top: true },
-  { project: 'mem0', stars: '69.5K', n: '#3549', href: gh('mem0ai/mem0', 3549), what: 'Azure AI Search vector store for the TypeScript SDK: hybrid search, quantization, OData filters (+754 lines).', area: 'Agents', top: true },
-  { project: 'Hindsight', stars: '63.3K', n: '#5092', href: gh('vectorize-io/hindsight', 5092), what: 'Fixed two silent audit-log losses: GC-able fire-and-forget tasks and writes dropped at shutdown.', area: 'Agents', top: true },
-  { project: 'Ruff', stars: '51.5K', n: '#30189', href: gh('astral-sh/ruff', 30189), what: 'The B028 and UP022 autofixes no longer produce broken code when a keyword argument has a parenthesized value, such as category=(DeprecationWarning).', area: 'Tooling', top: true },
-  { project: 'Ruff', stars: '51.5K', n: '#30493', href: gh('astral-sh/ruff', 30493), what: 'The B033 and RUF068 fixes no longer leave a stray parenthesis when a duplicate item is parenthesized, as in {1, (1)}.', area: 'Tooling' },
-  { project: 'pandas', stars: '50.6K', n: '#62592', href: gh('pandas-dev/pandas', 62592), what: 'Regression test for a PyArrow datetime merge (GH#61926).', area: 'Data' },
-  { project: 'pandas', stars: '50.6K', n: '#62591', href: gh('pandas-dev/pandas', 62591), what: 'Ruff B905 strict-zip enforcement in pandas/_config.', area: 'Data' },
-  { project: 'pandas', stars: '50.6K', n: '#62600', href: gh('pandas-dev/pandas', 62600), what: '@Appender to inline docstring migration for DataFrame.items().', area: 'Data' },
-  { project: 'pandas', stars: '50.6K', n: '#72049', href: gh('pandas-dev/pandas', 72049), what: 'describe_option no longer prints an empty replacement name for deprecated options that have none.', area: 'Data' },
-  { project: 'libuv', stars: '27.3K', n: '#5411', href: gh('libuv/libuv', 5411), what: 'The WTF-8 decoder now rejects overlong three- and four-byte sequences, which could decode to / or a NUL inside the UTF-16 strings built for Windows paths and environment variables.', area: 'Tooling', top: true },
-  { project: 'matplotlib', stars: '23.5K', n: '#30639', href: gh('matplotlib/matplotlib', 30639), what: 'Documented the TwoSlopeNorm linear colorbar workaround.', area: 'Data' },
+  { project: 'PyTorch', stars: '105.9K', n: '#199953', href: gh('pytorch/pytorch', 199953), what: 'SGD rejects NaN lr, momentum and weight_decay at construction instead of silently training on NaN.', area: 'ML', top: true },
+  { project: 'mem0', stars: '70.0K', n: '#3549', href: gh('mem0ai/mem0', 3549), what: 'Azure AI Search vector store for the TypeScript SDK: hybrid search, quantization, OData filters (+754 lines).', area: 'Agents', top: true },
+  { project: 'Hindsight', stars: '64.7K', n: '#5092', href: gh('vectorize-io/hindsight', 5092), what: 'Fixed two silent audit-log losses: GC-able fire-and-forget tasks and writes dropped at shutdown.', area: 'Agents', top: true },
+  { project: 'Ruff', stars: '51.8K', n: '#30189', href: gh('astral-sh/ruff', 30189), what: 'The B028 and UP022 autofixes no longer produce broken code when a keyword argument has a parenthesized value, such as category=(DeprecationWarning).', area: 'Tooling', top: true },
+  { project: 'Ruff', stars: '51.8K', n: '#30493', href: gh('astral-sh/ruff', 30493), what: 'The B033 and RUF068 fixes no longer leave a stray parenthesis when a duplicate item is parenthesized, as in {1, (1)}.', area: 'Tooling' },
+  { project: 'pandas', stars: '50.7K', n: '#62592', href: gh('pandas-dev/pandas', 62592), what: 'Regression test for a PyArrow datetime merge (GH#61926).', area: 'Data' },
+  { project: 'pandas', stars: '50.7K', n: '#62591', href: gh('pandas-dev/pandas', 62591), what: 'Ruff B905 strict-zip enforcement in pandas/_config.', area: 'Data' },
+  { project: 'pandas', stars: '50.7K', n: '#62600', href: gh('pandas-dev/pandas', 62600), what: '@Appender to inline docstring migration for DataFrame.items().', area: 'Data' },
+  { project: 'pandas', stars: '50.7K', n: '#72049', href: gh('pandas-dev/pandas', 72049), what: 'describe_option no longer prints an empty replacement name for deprecated options that have none.', area: 'Data' },
+  { project: 'libuv', stars: '27.4K', n: '#5411', href: gh('libuv/libuv', 5411), what: 'The WTF-8 decoder now rejects overlong three- and four-byte sequences, which could decode to / or a NUL inside the UTF-16 strings built for Windows paths and environment variables.', area: 'Tooling', top: true },
+  { project: 'matplotlib', stars: '23.6K', n: '#30639', href: gh('matplotlib/matplotlib', 30639), what: 'Documented the TwoSlopeNorm linear colorbar workaround.', area: 'Data' },
   { project: 'Sentence Transformers', stars: '19.3K', n: '#4223', href: gh('huggingface/sentence-transformers', 4223), what: 'GISTEmbedLoss and CachedGISTEmbedLoss now gather anchors across devices, so multi-GPU training with gather_across_devices=True follows the same objective as one device on the same global batch.', area: 'ML', top: true },
   { project: 'tantivy', stars: '16.5K', n: '#3241', href: gh('quickwit-oss/tantivy', 3241), what: 'BitSet::clear now resets the cached length, so len() no longer reports the old count after a clear.', area: 'Data', top: true },
   { project: 'webpack-bundle-analyzer', stars: '12.7K', n: '#753', href: gh('webpack/webpack-bundle-analyzer', 753), what: 'A chunk with about 130,000 modules or more no longer crashes the analyzer with a call stack overflow.', area: 'Tooling', top: true },
@@ -51,23 +51,30 @@ export const merged: PR[] = [
   { project: 'pulldown-cmark', stars: '2.8K', n: '#1192', href: gh('pulldown-cmark/pulldown-cmark', 1192), what: 'Fixed the strikethrough wording in the superscript and subscript spec.', area: 'Tooling' },
   { project: 'QuTiP', stars: '2.1K', n: '#3049', href: gh('qutip/qutip', 3049), what: 'rand_dm / rand_herm no longer hang forever on equal eigenvalues.', area: 'Science', top: true },
   { project: 'Pyomo', stars: '2.6K', n: '#4068', href: gh('Pyomo/pyomo', 4068), what: 'import multiprocessing after pyomo.environ no longer fails where multiprocessing.Lock() is unavailable, such as AWS Lambda; Pyomo keeps its threading lock there.', area: 'Science' },
+  { project: 'ORAS', stars: '2.5K', n: '#2407', href: gh('oras-project/oras', 2407), what: 'On Windows, references such as C:/tmp/layout are no longer split at the drive colon when a forward slash follows it.', area: 'Tooling' },
   { project: 'ceph-ansible', stars: '1.8K', n: '#7756', href: gh('ceph/ceph-ansible', 7756), what: 'ceph_orch_apply no longer fails with KeyError on service specs without a service_id, such as node-exporter or crash.', area: 'Tooling' },
+  { project: 'pvlib', stars: '1.7K', n: '#2942', href: gh('pvlib/pvlib-python', 2942), what: 'iam.schlick_diffuse no longer returns inf and nan for a surface tilted at 180 degrees.', area: 'Science' },
   { project: 'cspell', stars: '1.7K', n: '#9519', href: gh('streetsidesoftware/cspell', 9519), what: 'Cached issues are reported at the file’s current location, so a cache copied to another folder or machine no longer prints old paths.', area: 'Tooling' },
   { project: 'cspell', stars: '1.7K', n: '#9579', href: gh('streetsidesoftware/cspell', 9579), what: 'Added a Vim file type for .vim files and .vimrc.', area: 'Tooling' },
   { project: 'cspell', stars: '1.7K', n: '#9589', href: gh('streetsidesoftware/cspell', 9589), what: 'Files such as console.log.ts are no longer taken for log files and skipped: file type patterns now match the whole name.', area: 'Tooling' },
   { project: 'voxbento', stars: '1.5K', n: '#875', href: gh('fossasia/voxbento', 875), what: 'OpenAI chunked transcription labelled its 24 kHz audio as 16 kHz, so OpenAI heard it at 2/3 speed; each provider now declares its sample rate.', area: 'ML' },
   { project: 'JSXGraph', stars: '1.5K', n: '#848', href: gh('jsxgraph/jsxgraph', 848), what: 'JXG.Math.pow(0, x) now returns Infinity for negative x instead of 0, so x^(-2) gets a pole at x = 0.', area: 'Science' },
   { project: 'JSXGraph', stars: '1.5K', n: '#849', href: gh('jsxgraph/jsxgraph', 849), what: 'JXG.Math.vecMatMult now returns one entry per column for non-square matrices instead of a short or NaN result.', area: 'Science' },
+  { project: 'qdrant-client', stars: '1.4K', n: '#1674', href: gh('qdrant/qdrant-client', 1674), what: 'The server version check now uses the client’s TLS and proxy options, so a server the client can reach no longer triggers a false version warning.', area: 'Data' },
+  { project: 'Fortran stdlib', stars: '1.4K', n: '#1263', href: gh('fortran-lang/stdlib', 1263), what: 'to_num no longer drops the exponent when a number has a long integer part, which gave results off by orders of magnitude.', area: 'Science' },
   { project: 'PyMC-Marketing', stars: '1.3K', n: '#3215', href: gh('pymc-labs/pymc-marketing', 3215), what: 'Fixed notebook equation rendering.', area: 'Science' },
   { project: 'PyMC-Marketing', stars: '1.3K', n: '#3206', href: gh('pymc-labs/pymc-marketing', 3206), what: 'Fixed extend_dataset.', area: 'Science' },
   { project: 'PyMC-Marketing', stars: '1.3K', n: '#3334', href: gh('pymc-labs/pymc-marketing', 3334), what: 'Silenced a sphinx-design 0.8 deprecation warning that was failing the docs build.', area: 'Science' },
   { project: 'Phobos (D standard library)', stars: '1.3K', n: '#11149', href: gh('dlang/phobos', 11149), what: 'BigInt to float and double conversion was wrong at 64-bit word boundaries and overflowed to infinity two binades early.', area: 'Tooling', top: true },
   { project: 'Phobos (D standard library)', stars: '1.3K', n: '#11155', href: gh('dlang/phobos', 11155), what: 'integer / BigInt no longer gives wrong results when either operand is negative.', area: 'Tooling' },
+  { project: 'Phobos (D standard library)', stars: '1.3K', n: '#11165', href: gh('dlang/phobos', 11165), what: 'BigInt raised to a negative exponent no longer returns a negative zero.', area: 'Tooling' },
+  { project: 'IETF Datatracker', stars: '1.1K', n: '#12011', href: gh('ietf-tools/datatracker', 12011), what: 'Removed three duplicate keys from the document state help mapping.', area: 'Tooling' },
   { project: 'OWASP pytm', stars: '1.2K', n: '#390', href: gh('OWASP/pytm', 390), what: '--stale_days no longer warns a day early: the age is compared before it is rounded.', area: 'Tooling' },
   { project: 'OWASP pytm', stars: '1.2K', n: '#393', href: gh('OWASP/pytm', 393), what: 'With ignoreUnused, a nested boundary is drawn inside its parent in the data-flow diagram again.', area: 'Tooling' },
-  { project: 'NetworKit', stars: '886', n: '#1564', href: gh('networkit/networkit', 1564), what: 'SpectralColoring no longer raises IndexError on small graphs such as K2 and C4.', area: 'Science', top: true },
-  { project: 'NetworKit', stars: '886', n: '#1572', href: gh('networkit/networkit', 1572), what: 'overview() no longer raises on an empty graph (ZeroDivisionError undirected, ValueError directed); it prints zeros.', area: 'Science' },
-  { project: 'NetworKit', stars: '886', n: '#1586', href: gh('networkit/networkit', 1586), what: 'Profile.create no longer raises UnboundLocalError when the config enables only partition measures.', area: 'Science' },
+  { project: 'NetworKit', stars: '888', n: '#1564', href: gh('networkit/networkit', 1564), what: 'SpectralColoring no longer raises IndexError on small graphs such as K2 and C4.', area: 'Science', top: true },
+  { project: 'NetworKit', stars: '888', n: '#1572', href: gh('networkit/networkit', 1572), what: 'overview() no longer raises on an empty graph (ZeroDivisionError undirected, ValueError directed); it prints zeros.', area: 'Science' },
+  { project: 'NetworKit', stars: '888', n: '#1586', href: gh('networkit/networkit', 1586), what: 'Profile.create no longer raises UnboundLocalError when the config enables only partition measures.', area: 'Science' },
+  { project: 'NetworKit', stars: '888', n: '#1604', href: gh('networkit/networkit', 1604), what: 'laplacianEigenvector and adjacencyEigenvector now honour the requested index instead of returning the largest eigenpair for every index by default.', area: 'Science' },
   { project: 'Doctrine MongoDB ODM', stars: '1.1K', n: '#3099', href: gh('doctrine/mongodb-odm', 3099), what: 'Documented MongoDB text indexes: attribute and XML mapping, the weights, default_language and language_override options, and when schema update recreates the index.', area: 'Data' },
   { project: 'Doctrine MongoDB ODM', stars: '1.1K', n: '#3104', href: gh('doctrine/mongodb-odm', 3104), what: 'Schema updates no longer rebuild a collation index on every run: only the mapped collation fields are compared.', area: 'Data', top: true },
   { project: 'sbi', stars: '890', n: '#2078', href: gh('sbi-dev/sbi', 2078), what: 'Sinkhorn solver behind wasserstein_2_squared now stops on marginal error and warns when unconverged.', area: 'Science' },
@@ -75,9 +82,11 @@ export const merged: PR[] = [
   { project: 'sbi', stars: '890', n: '#2157', href: gh('sbi-dev/sbi', 2157), what: 'The MMD misspecification test no longer returns p = 1.0 when there are as many observations as max_samples; the maintainer added further fixes on top before merging.', area: 'Science' },
   { project: 'sbi', stars: '890', n: '#2171', href: gh('sbi-dev/sbi', 2171), what: 'Structured z-scoring now takes the per-sample std over the whole event; for single-channel image data it was NaN, so building the network failed.', area: 'Science' },
   { project: 'brozzler', stars: '826', n: '#500', href: gh('internetarchive/brozzler', 500), what: 'Sites whose warcprox_meta has no metadata block no longer crash page crawls with a KeyError.', area: 'Tooling' },
+  { project: 'pymavlink', stars: '747', n: '#1331', href: gh('ArduPilot/pymavlink', 1331), what: 'The ROLL_90_PITCH_68_YAW_293 rotation now matches the matrix the ArduPilot autopilot uses; it was 23.3 degrees off.', area: 'Science' },
   { project: 'Sentient', stars: '719', n: '#553', href: gh('existence-master/Sentient', 553), what: 'A claimed memory save in a memory-off turn no longer triggers the stored-memory check.', area: 'Agents' },
   { project: 'bandersnatch', stars: '559', n: '#2402', href: gh('pypa/bandersnatch', 2402), what: 'The prerelease filter now matches projects whose PyPI name is not canonical, such as Django.', area: 'Tooling' },
   { project: 'Charon', stars: '477', n: '#1597', href: gh('AeneasVerif/charon', 1597), what: 'Fixed --dest-file and --dest-dir being resolved against the manifest directory instead of the working directory under charon cargo.', area: 'Tooling' },
+  { project: 'skpro', stars: '342', n: '#1230', href: gh('sktime/skpro', 1230), what: 'TDistribution energy now uses closed forms: infinite where the mean does not exist, and correct for small scale.', area: 'ML' },
   { project: 'OpenWISP netjsonconfig', stars: '389', n: '#430', href: gh('openwisp/netjsonconfig', 430), what: 'Europe/Kyiv and Asia/Qostanay no longer fail validation in some Python processes: two timezone entries were sets instead of tuples.', area: 'Tooling' },
   { project: 'gammapy', stars: '295', n: '#7014', href: gh('gammapy/gammapy', 7014), what: 'Fixed the normalisation of the point-to-point excess variance in compute_fpp: it was missing the factor 2 of the paper it cites.', area: 'Science' },
   { project: 'toqito', stars: '293', n: '#1989', href: gh('vprusso/toqito', 1989), what: 'kraus_to_choi misread wrapped completely-positive Kraus lists.', area: 'Science' },
@@ -85,11 +94,14 @@ export const merged: PR[] = [
   { project: 'TARDIS', stars: '248', n: '#3837', href: gh('tardis-sn/tardis', 3837), what: 'roman_to_int now rejects strings it can only partly parse, so a species such as "Si VX" is no longer read as Si V.', area: 'Science' },
   { project: 'openfoodfacts-dart', stars: '232', n: '#1310', href: gh('openfoodfacts/openfoodfacts-dart', 1310), what: 'The barcode validator no longer accepts non-digit characters as an EAN.', area: 'Tooling' },
   { project: 'openfoodfacts-dart', stars: '232', n: '#1313', href: gh('openfoodfacts/openfoodfacts-dart', 1313), what: 'The default query version 3.5 had a null schemaVersion; it now maps to 1003, as the server documents.', area: 'Tooling' },
+  { project: 'PreliZ', stars: '175', n: '#737', href: gh('arviz-devs/preliz', 737), what: 'Censored distributions now report the correct skewness, kurtosis and discrete entropy.', area: 'Science' },
   { project: 'libunftp', stars: '221', n: '#607', href: gh('Cloudinvoke/libunftp', 607), what: 'A command with an unparsable parameter now gets a 501 reply and keeps the control connection open, instead of the server closing it.', area: 'Tooling' },
   { project: 'SPDX tools-golang', stars: '171', n: '#313', href: gh('spdx/tools-golang', 313), what: 'The tag-value reader now accepts files with lone carriage-return line breaks, closing an issue open since 2023.', area: 'Tooling' },
   { project: 'QuTiP-QIP', stars: '157', n: '#427', href: gh('qutip/qutip-qip', 427), what: 'Processor.run_state no longer mutates the caller’s collapse operators.', area: 'Science' },
+  { project: 'QuTiP-QIP', stars: '157', n: '#444', href: gh('qutip/qutip-qip', 444), what: 'RelaxationNoise no longer raises ZeroDivisionError at the valid limit t2 = 2 * t1.', area: 'Science' },
   { project: 'PyMC-Extras', stars: '144', n: '#802', href: gh('pymc-devs/pymc-extras', 802), what: 'Deterministic Windows parallel-pathfinder test.', area: 'Science' },
-  { project: 'Phoenix', stars: '88', n: '#1060', href: gh('HSF/phoenix', 1060), what: '"Extend to radius" on tracks now ends on the requested radius instead of one step short.', area: 'Science' },
+  { project: 'Phoenix', stars: '90', n: '#1060', href: gh('HSF/phoenix', 1060), what: '"Extend to radius" on tracks now ends on the requested radius instead of one step short.', area: 'Science' },
+  { project: 'Phoenix', stars: '90', n: '#1073', href: gh('HSF/phoenix', 1073), what: 'Straight tracks with zero q/p are now drawn as straight lines instead of collapsing to a point or being dropped.', area: 'Science' },
   { project: 'ScyllaDB python-driver', stars: '82', n: '#1157', href: gh('scylladb/python-driver', 1157), what: 'VectorType now reports vector as its typename.', area: 'Data' },
   { project: 'ScyllaDB python-driver', stars: '82', n: '#1250', href: gh('scylladb/python-driver', 1250), what: 'Decimal parameters in simple statements keep every digit instead of being rounded through float.', area: 'Data' },
   { project: 'naija-nutri-hub', stars: '24', n: '#52', href: gh('mlsanigeria/naija-nutri-hub', 52), what: 'Secure OTP email verification on signup, with rollback on failure.', area: 'Tooling' },

@@ -1,5 +1,5 @@
 // Single source for identity, links and headline proof. Every number here is
-// copied from 29-10-26/, UPDATES.md or the master CV in sources/ (verified 2026-11-25); scripts/audit-content.mjs checks them.
+// copied from 29-10-26/, UPDATES.md or the master CV in sources/ (verified 2026-12-04); scripts/audit-content.mjs checks them.
 
 export const profile = {
   name: 'G. Karthik Koundinya',
@@ -10,7 +10,7 @@ export const profile = {
   tel: '+918247697251',
   line: 'I build AI systems that hold up on data they have never seen, and I research how LLMs and quantum models behave.',
   description:
-    'AI engineer and researcher in Hyderabad. 1st of 4,650 at HackerRank Orchestrate (Oct 2026), 38th of 32,000+ teams at the Amazon ML Challenge 2026, three first-author papers on quantum ML, LLM quantization and coding-agent security, and 80 open-source contributions (76 merged PRs across 50 projects including PyTorch, Ruff, pandas and mem0, plus 4 fixes maintainers landed with credit).',
+    'AI engineer and researcher in Hyderabad. 1st of 4,650 at HackerRank Orchestrate (Oct 2026), 38th of 32,000+ teams at the Amazon ML Challenge 2026, three first-author papers on quantum ML, LLM quantization and coding-agent security, and 92 open-source contributions (88 merged PRs across 58 projects including PyTorch, Ruff, pandas and mem0, plus 4 fixes maintainers landed with credit).',
 };
 
 export const links = {
@@ -31,12 +31,12 @@ export const socials = [
 export const proof = [
   { value: '1st', of: 'of 4,650', label: 'HackerRank Orchestrate, Oct 2026', note: '~50,000 registered' },
   { value: '38th', of: 'of 32,000+ teams', label: 'Amazon ML Challenge 2026', note: 'team lead' },
-  { value: '80', of: 'open-source contributions', label: '76 merged PRs (PyTorch, Ruff, pandas, mem0 +46 more) + 4 credited fixes', note: '526K+ combined stars' },
-  { value: '3', of: 'first-author papers', label: 'Quantum ML, LLM quantization, agent security', note: 'In review or revision' },
+  { value: '92', of: 'open-source contributions', label: '88 merged PRs (PyTorch, Ruff, pandas, mem0 +54 more) + 4 credited fixes', note: '538K+ combined stars' },
+  { value: '3', of: 'first-author papers', label: 'Quantum ML, LLM quantization, agent security', note: 'Submitted or in revision' },
 ];
 
 /** What I'm doing right now. */
-export const now = 'Ranked 1st of 4,650 at HackerRank Orchestrate (Oct 2026) with Ghost Data Still Exists, finishing the minor revision of my quantum-ML journal paper, with a quantization paper under review at RAIT 2027, and looking for applied AI and ML roles.';
+export const now = 'Ranked 1st of 4,650 at HackerRank Orchestrate (Oct 2026) with Ghost Data Still Exists, just submitted my quantum neural collapse paper to Expert Systems with Applications (Elsevier), with a quantization paper under review at RAIT 2027, and looking for applied AI and ML roles.';
 
 export const about = [
   'I build AI systems end to end: agents, retrieval, ranking models and the infrastructure under them. I came to it as an engineer first, with a production model served on a website used by 5K+ people a day, a marketplace shipped as the only full-stack engineer, and fixes merged into PyTorch, pandas and mem0.',

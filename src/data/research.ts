@@ -1,4 +1,4 @@
-// Research shown on /research, the home page and the Ask corpus. Facts come from 29-10-26/ (updated 2026-11-25)
+// Research shown on /research, the home page and the Ask corpus. Facts come from 29-10-26/ (updated 2026-12-04)
 // and the master CV (sources/master-cv.txt); scripts/audit-content.mjs checks every number.
 
 export interface Paper {
@@ -16,8 +16,8 @@ export const papers: Paper[] = [
   {
     id: 'qnc',
     title: 'Geometry Conservation in Variational Quantum Classifiers and Where Neural Collapse Can Appear',
-    status: 'Minor revision',
-    venue: 'Journal paper',
+    status: 'Submitted',
+    venue: 'Expert Systems with Applications (Elsevier)',
     authors: 'G Karthik Koundinya (first author), Puja S Prasad (corresponding), Pankaj Kumar and Partha Pratim Roy',
     topics: ['Quantum ML', 'PennyLane', 'IBM Quantum', 'PyTorch'],
     abstract: [
