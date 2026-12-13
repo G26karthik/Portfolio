@@ -1,5 +1,5 @@
 // Single source for identity, links and headline proof. Every number here is
-// copied from 29-10-26/, UPDATES.md or the master CV in sources/ (verified 2026-12-04); scripts/audit-content.mjs checks them.
+// copied from 29-10-26/, UPDATES.md or the master CV in sources/ (verified 2026-12-13); scripts/audit-content.mjs checks them.
 
 export const profile = {
   name: 'G. Karthik Koundinya',
@@ -10,7 +10,7 @@ export const profile = {
   tel: '+918247697251',
   line: 'I build AI systems that hold up on data they have never seen, and I research how LLMs and quantum models behave.',
   description:
-    'AI engineer and researcher in Hyderabad. 1st of 4,650 at HackerRank Orchestrate (Oct 2026), 38th of 32,000+ teams at the Amazon ML Challenge 2026, three first-author papers on quantum ML, LLM quantization and coding-agent security, and 92 open-source contributions (88 merged PRs across 58 projects including PyTorch, Ruff, pandas and mem0, plus 4 fixes maintainers landed with credit).',
+    'AI engineer and researcher in Hyderabad. 1st of 4,650 at HackerRank Orchestrate (Oct 2026), 38th of 32,000+ teams at the Amazon ML Challenge 2026, three first-author papers on quantum ML, LLM quantization and coding-agent security, and 99 open-source contributions (95 merged PRs across 63 projects including PyTorch, Ruff, pandas and mem0, plus 4 fixes maintainers landed with credit).',
 };
 
 export const links = {
@@ -31,7 +31,7 @@ export const socials = [
 export const proof = [
   { value: '1st', of: 'of 4,650', label: 'HackerRank Orchestrate, Oct 2026', note: '~50,000 registered' },
   { value: '38th', of: 'of 32,000+ teams', label: 'Amazon ML Challenge 2026', note: 'team lead' },
-  { value: '92', of: 'open-source contributions', label: '88 merged PRs (PyTorch, Ruff, pandas, mem0 +54 more) + 4 credited fixes', note: '538K+ combined stars' },
+  { value: '99', of: 'open-source contributions', label: '95 merged PRs (PyTorch, Ruff, pandas, mem0 +59 more) + 4 credited fixes', note: '549K+ combined stars' },
   { value: '3', of: 'first-author papers', label: 'Quantum ML, LLM quantization, agent security', note: 'Submitted or in revision' },
 ];
 
