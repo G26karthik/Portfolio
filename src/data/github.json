@@ -1,58 +1,51 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-21",
  "login": "G26karthik",
  "since": "2023",
- "repos": 77,
- "stars": 14,
- "followers": 67,
- "mergedPRs": 112,
- "contributions": 1683,
- "commits": 1332,
- "prs": 171,
- "longestStreak": 15,
- "activeDays": 163,
+ "repos": 78,
+ "stars": 16,
+ "followers": 71,
+ "mergedPRs": 122,
+ "contributions": 1922,
+ "commits": 1552,
+ "prs": 183,
+ "longestStreak": 16,
+ "activeDays": 170,
  "languages": [
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 72.3
+   "pct": 67.9
   },
   {
    "name": "Jupyter Notebook",
    "color": "#DA5B0B",
-   "pct": 8.5
+   "pct": 7.9
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 6.5
+   "pct": 6.1
+  },
+  {
+   "name": "Rust",
+   "color": "#dea584",
+   "pct": 5.9
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 6.1
+   "pct": 5.7
   },
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 2.2
-  },
-  {
-   "name": "CSS",
-   "color": "#663399",
-   "pct": 1.5
+   "pct": 2
   }
  ],
  "calendar": {
-  "start": "2025-12-14",
+  "start": "2025-12-21",
   "counts": [
-   0,
-   1,
-   0,
-   0,
-   0,
-   0,
-   0,
    0,
    0,
    0,
@@ -355,11 +348,11 @@
    2,
    14,
    16,
-   18,
+   17,
    7,
    5,
    6,
-   2,
+   0,
    45,
    0,
    1,
@@ -399,8 +392,8 @@
    4,
    1,
    8,
-   5,
-   0,
+   3,
+   1,
    5,
    0,
    5,
@@ -410,7 +403,16 @@
    2,
    3,
    12,
-   128
+   138,
+   2,
+   2,
+   2,
+   19,
+   90,
+   83,
+   18,
+   19,
+   0
   ]
  }
 }
