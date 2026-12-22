@@ -2,12 +2,15 @@
 kind: product
 title: "Closer"
 kicker: "Last-Minute Life Saver hackathon · Deadline agent"
-hook: "Turns a plain-English goal and deadline into finished work: drafted emails, calendar-blocked prep time, researched findings and generated documents, pausing only for the decisions that need a human."
+hook: "Give it a goal and a deadline in plain English. It drafts the emails, blocks the calendar, does the research and writes the documents, and stops only when a person has to decide."
+plain:
+  problem: "A deadline is close and the work is still a list of things nobody has started."
+  built: "An assistant you give a goal and a deadline, in plain English. It drafts the emails, blocks the calendar, does the research and writes the documents, and stops only when a person has to decide."
+  result: "Built for the Last-Minute Life Saver hackathon. Every email waits as a draft for you to check."
 users: "People facing a deadline who want the work executed for them, with every email left as a draft to review before anything is sent."
 year: 2026
 order: 7
-specimen: router
-field: "one goal splitting into email, calendar, research and document specialists"
+field: "a twelve-hour dial with the last four hours lit, when the monitor steps in"
 role: "Built end to end"
 metrics:
   - { value: "58", label: "Tests covering the planner, the evaluator judge, calendar slot-finding, the monitor, deadline time zones and human-decision resume" }

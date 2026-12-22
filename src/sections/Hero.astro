@@ -1,28 +1,41 @@
 ---
-import { profile, links, proof } from '../data/profile';
+// First screen. The 3D world behind the whole home page (src/scripts/world.ts) is mounted in .world and starts here.
+import Avatar from '../components/Avatar.astro';
+import { profile, links } from '../data/profile';
+// snow on the letters, at the size of the type it lies on
+const caps: [string, number][] = [['snowcap', 1], ['snowcap-small', 0.45]];
 ---
 
-<section class="wrap hero" data-shape="noise" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">{profile.name}</h1>
-    <p class="role">{profile.role}</p>
-    <p class="thesis">{profile.line}</p>
-    <div class="btns">
-      <a class="btn solid" href={`mailto:${profile.email}`}>Email me</a>
-      <a class="btn" href={links.github} target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+<div class="world" data-world aria-hidden="true"></div>
+{/* Lays snow on the letters of the name: the top edge of each stroke, roughened, then rounded off. */}
+<svg class="snowcap" width="0" height="0" aria-hidden="true">
+  {caps.map(([id, k]) => (
+    <filter id={id} x="-4%" y="-14%" width="108%" height="126%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dy={8 * k} result="low" />
+      <feComposite in="SourceAlpha" in2="low" operator="out" result="rim" />
+      <feTurbulence type="fractalNoise" baseFrequency={`${0.045 / k} ${0.02 / k}`} numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="rim" in2="noise" scale={14 * k} xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation={1.8 * k} />
+      <feComponentTransfer result="cap"><feFuncA type="linear" slope="7" intercept="-2.2" /></feComponentTransfer>
+      <feFlood flood-color="#8fb4cc" /><feComposite in2="cap" operator="in" /><feOffset dy={2 * k} result="shade" />
+      <feFlood flood-color="#fbfdff" /><feComposite in2="cap" operator="in" /><feOffset dy={-k} result="snow" />
+      <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="shade" /><feMergeNode in="snow" /></feMerge>
+    </filter>
+  ))}
+</svg>
+<section class="hero" data-stop="hero">
+  <div class="wrap">
+    <Avatar />
+    <div class="hero-in">
+      <h1><span>G. Karthik</span> <span>Koundinya</span></h1>
+      <p class="hero-line">{profile.intro}</p>
+      <p class="hero-sub">{profile.line}</p>
+      <p class="hero-links">
+        <a class="btn solid" href={`mailto:${profile.email}`}>Email me</a>
+        <a class="tel" href={`tel:${profile.tel}`}>{profile.phone}</a>
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+      </p>
     </div>
-  </div>
-  <div class="band deep">
-    <ul class="stats" aria-label="Selected results">
-      {proof.map((p) => (
-        <li>
-          <span class="v">{p.value}</span>
-          <span class="of">{p.of}</span>
-          <span class="l">{p.label}</span>
-          <span class="n">{p.note}</span>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>

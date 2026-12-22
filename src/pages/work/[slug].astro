@@ -23,18 +23,20 @@ const article = {
 };
 ---
 
-<Base title={d.title} description={d.hook} shape={d.specimen} og={entry.id} jsonld={article}>
-  <article class="wrap">
-    <a class="crumb" href="/projects">← All projects</a>
-    <div class="cs">
-      <header class="cs-head">
-        <p class="kick">{product ? 'Product' : 'Case study'}, {d.kicker.replace(' · ', ', ')}</p>
-        <h1 class="page-title">{d.title}</h1>
-        {d.placement && <p class="cs-place">{d.placement}</p>}
-        <p class="cs-hook">{d.hook}</p>
-        {d.users && <p class="cs-for"><b>Who it’s for</b> {d.users}</p>}
-      </header>
+<Base title={d.title} description={d.hook} og={entry.id} jsonld={article}>
+  <header slot="head" class="wrap phead">
+    <a class="crumb" href="/projects/">All projects</a>
+    <h1 class="page-title">{d.title}</h1>
+    {d.placement && <p class="cs-place">{d.placement}</p>}
+    <p class="lede">{d.hook}</p>
+  </header>
 
+  <article class="wrap">
+    <div class="cs">
+      <div class="cs-plain">
+        <p>{d.plain.problem}</p>
+        <p>{d.plain.built}</p>
+      </div>
       <div class="cs-side">
         <ul class="cs-metrics">
           {d.metrics.map((m) => <li><b>{m.value}</b><span>{m.label}</span></li>)}
@@ -49,7 +51,8 @@ const article = {
       </div>
 
       <div class="cs-body">
-        <h2 class="sr-only">How it works</h2>
+        {d.users && <p class="cs-for"><b>Who it’s for</b> {d.users}</p>}
+        <h2 class="cs-how">How it works</h2>
         <ol class="pipeline" aria-label="System pipeline">
           {d.pipeline.map((p) => <li><b>{p.name}</b><span>{p.detail}</span></li>)}
         </ol>
@@ -64,7 +67,7 @@ const article = {
     </div>
   </article>
 
-  <div class="wrap next" data-shape={next.data.specimen} data-title={next.data.title} data-field={next.data.field}>
+  <div class="wrap next">
     <a href={`/work/${next.id}/`}>
       <span>{next.data.kind === 'case' ? 'Next case study' : 'Next product'}</span>
       <b>{next.data.title}</b>

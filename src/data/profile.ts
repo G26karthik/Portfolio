@@ -3,14 +3,15 @@
 
 export const profile = {
   name: 'G. Karthik Koundinya',
-  role: 'AI Engineer and Researcher',
+  role: 'AI Engineer',
   location: 'Hyderabad, India',
-  email: 'Karthikofficialmain@gmail.com',
+  email: 'karthikofficialmain@gmail.com',
   phone: '+91 82476 97251', // published with Karthik's consent, for recruiters
   tel: '+918247697251',
-  line: 'I build AI systems that hold up on data they have never seen, and I research how LLMs and quantum models behave.',
+  intro: 'AI engineer and final-year student in Hyderabad.',
+  line: 'I build AI agents and machine learning systems that run in real products.',
   description:
-    'AI engineer and researcher in Hyderabad. 1st of 4,650 at HackerRank Orchestrate (Oct 2026), 38th of 32,000+ teams at the Amazon ML Challenge 2026, three first-author papers on quantum ML, LLM quantization and coding-agent security, and 106 open-source contributions (102 merged PRs across 64 projects including PyTorch, Ruff, pandas and mem0, plus 4 fixes maintainers landed with credit).',
+    'AI engineer and final-year student in Hyderabad. Winner of HackerRank Orchestrate, an international agentic AI hackathon. First author of three research papers, with open source contributions merged into PyTorch, Ruff and pandas.',
 };
 
 export const links = {
@@ -29,16 +30,16 @@ export const socials = [
 
 /** Headline results, most impressive first. */
 export const proof = [
-  { value: '1st', of: 'of 4,650', label: 'HackerRank Orchestrate, Oct 2026', note: '~50,000 registered' },
+  { value: 'Winner', of: 'of HackerRank Orchestrate', label: 'an international agentic AI hackathon', note: 'October 2026' },
   { value: '38th', of: 'of 32,000+ teams', label: 'Amazon ML Challenge 2026', note: 'team lead' },
-  { value: '106', of: 'open-source contributions', label: '102 merged PRs (PyTorch, Ruff, pandas, mem0 +60 more) + 4 credited fixes', note: '557K+ combined stars' },
-  { value: '3', of: 'first-author papers', label: 'Quantum ML, LLM quantization, agent security', note: 'Submitted or in revision' },
+  { value: '106', of: 'open-source contributions', label: '102 merged into PyTorch, Ruff, pandas, mem0 and 60 more projects, 4 credited by maintainers', note: '557K+ combined stars' },
+  { value: '3', of: 'first-author papers', label: 'Quantum ML, LLM quantization, agent security', note: 'One accepted at IEEE RAIT 2027' },
 ];
 
 /** What I'm doing right now. */
-export const now = 'Ranked 1st of 4,650 at HackerRank Orchestrate (Oct 2026) with Ghost Data Still Exists, just submitted my quantum neural collapse paper to Expert Systems with Applications (Elsevier), with a quantization paper under review at RAIT 2027, and looking for applied AI and ML roles.';
+export const now = 'Just won HackerRank Orchestrate, an international agentic AI hackathon, with Ghost Data Still Exists. My paper on compressing Indic language models was accepted at IEEE RAIT 2027, and I am looking for applied AI and ML roles.';
 
 export const about = [
-  'I build AI systems end to end: agents, retrieval, ranking models and the infrastructure under them. I came to it as an engineer first, with a production model served on a website used by 5K+ people a day, a marketplace shipped as the only full-stack engineer, and fixes merged into PyTorch, pandas and mem0.',
-  'Research is the other half. My first-author work covers quantum ML, low-bit quantization of Indic LLMs and leakage in coding agents. I write the hypothesis and the threshold down before I run the experiment, so the result means something when it comes in.',
+  'I build AI systems end to end: the agents, the retrieval, the models, and the infrastructure underneath. I came to it as an engineer first, with machine learning models live on a website used by 5K+ people a day, a marketplace built as the only full-stack engineer, and fixes merged into PyTorch, pandas and mem0.',
+  'Research is the other half. I write down the hypothesis and the threshold before I run the experiment, so the result means something when it comes in. My first-author papers cover quantum machine learning, low-bit quantization of Indic language models, and data leaking from coding agents.',
 ];

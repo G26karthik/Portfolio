@@ -2,11 +2,14 @@
 kind: product
 title: "Buy or Wait?"
 kicker: "Agentic decision system · Exact-arithmetic cash flow"
-hook: "Recommends pay in full, wait, installments, partial payments or decline from a 90-day cash-flow forecast. The LLM reads the documents; exact Decimal code does the money, and an independent verifier checks every plan."
+hook: "Tells you whether to pay now, pay in parts, wait or say no, from a 90-day forecast of your cash. The AI reads the documents, exact code does the money, and a separate check goes over every plan."
+plain:
+  problem: "You can afford it today. Can you still afford it when the rent, the bills and the payments already on their way have gone out?"
+  built: "A tool that forecasts your cash for the next 90 days, then tells you to pay now, pay in parts, wait, or say no. The AI reads the bills and payslips; exact code does the money."
+  result: "233 of 250 decisions were identical to an independent reference checker."
 users: "Anyone weighing a purchase against real cash flow: upcoming rent, pending debits, confirmed payroll, receipts and payslips."
 year: 2026
 order: 6
-specimen: nishchay
 field: "a cash-balance surface held above the minimum-balance floor"
 role: "Built end to end"
 metrics:

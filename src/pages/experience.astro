@@ -2,45 +2,71 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
+import Art from '../components/Art.astro';
 import { experience, education, anchor } from '../data/experience';
 import { about } from '../data/profile';
 ---
 
 <Base
   title="Experience"
-  description={`${experience.length} roles from landing pages to production ML, most recently an AI engineering internship at RamanIQ building an autonomous research-review product.`}
-  shape="lattice"
+  description="AI Research Engineer at Generic Insight and Research Intern at IIT (ISM) Dhanbad, after three internships: RamanIQ, Hecta Proptech and chkchk."
 >
-  <PageHead title="Experience" lede={`${experience.length} roles, from landing pages to production ML. Most recently an AI engineering internship building autonomous research review.`} />
+  <PageHead slot="head" title="Experience" lede="I am in two research roles now. Before them came three internships, where I built a hiring marketplace app, machine learning models that serve 5,000+ people a day, and an autonomous system that reviews research papers in batches." />
 
   <div class="wrap stack">
-    <div class="about">
-      <div class="panel">
-        {about.map((t, i) => <p class={i === 0 ? 'big' : undefined}>{t}</p>)}
-      </div>
-      <section class="edu" id="education" aria-labelledby="edu-title">
-        <h2 id="edu-title">Education</h2>
-        <b>{education.degree}</b>
-        <p>{education.school}, {education.when}</p>
-        <p>{education.scores}</p>
-        <p>{education.coursework}</p>
-        <p>{education.extra}</p>
-      </section>
-    </div>
-
     <div class="roles">
       {experience.map((x) => (
-        <article class="job" id={anchor(x.org)} data-reveal>
+        <article class="job" id={anchor(x.org)}>
           <header>
-            <p class="when">{x.when}</p>
             <h2>{x.role}</h2>
             <p class="org">{x.href ? <a class="link" href={x.href} target="_blank" rel="noopener">{x.org}</a> : x.org}{x.note && `, ${x.note}`}</p>
-            <ul class="tags">{x.stack.split(' · ').map((s) => <li>{s}</li>)}</ul>
+            <p class="when">{x.when}</p>
           </header>
-          <ul class="points">{x.points.map((p) => <li>{p}</li>)}</ul>
+          <div>
+            {x.why && <div class="tile-art"><Art id={anchor(x.org).split('-')[0]} /></div>}
+            <p class="lead">{x.title}</p>
+            {x.why && (
+              <dl class="case">
+                <div><dt>The problem</dt><dd>{x.why}</dd></div>
+                <div><dt>What I built</dt><dd>{x.built}</dd></div>
+                <div><dt>What came of it</dt><dd>{x.result}</dd></div>
+              </dl>
+            )}
+            {x.points.length > 0 && (
+              <details class="fold" open>
+                <summary>In detail</summary>
+                <ul class="points">{x.points.map((p) => <li>{p}</li>)}</ul>
+                <p class="built">Built with {x.stack.replaceAll(' · ', ', ')}.</p>
+              </details>
+            )}
+          </div>
         </article>
       ))}
     </div>
+
+    <section class="job" aria-labelledby="about-title">
+      <header><h2 id="about-title">How I work</h2></header>
+      <div>
+        <p class="lead">{about[0]}</p>
+        <p>{about[1]}</p>
+      </div>
+    </section>
+
+    <section class="job" id="education" aria-labelledby="edu-title">
+      <header>
+        <h2 id="edu-title">Education</h2>
+        <p class="org">{education.school}</p>
+        <p class="when">{education.when}</p>
+      </header>
+      <div>
+        <p class="lead">{education.degree}</p>
+        <ul class="points">{education.scores.split(' · ').map((s) => <li>{s}</li>)}<li>{education.extra}</li></ul>
+        <details class="fold">
+          <summary>Coursework</summary>
+          <p>{education.coursework.replaceAll(' · ', ', ')}.</p>
+        </details>
+      </div>
+    </section>
   </div>
 
   <Next href="/open-source" label="Open source" />

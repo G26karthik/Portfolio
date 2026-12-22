@@ -22,19 +22,19 @@ const post = {
 };
 ---
 
-<Base title={d.title} description={d.description} shape="lattice" og={d.og} jsonld={post} calm>
+<Base title={d.title} description={d.description} og={d.og} jsonld={post}>
+  <header slot="head" class="wrap phead">
+    <a class="crumb" href="/writing/">All writing</a>
+    <h1 class="post-title">{d.title}</h1>
+    <p class="lede">{d.description}</p>
+    <p class="kick">{fmtDate(d.date)}, {d.minutes} min read</p>
+  </header>
+
   <article class="wrap post">
-    <a class="crumb" href="/writing">← Writing</a>
-    <header class="post-head">
-      <p class="kick">{fmtDate(d.date)}, {d.minutes} min read</p>
-      <h1 class="post-title">{d.title}</h1>
-      <p class="cs-hook">{d.description}</p>
-      <ul class="tags" aria-label="Skills and techniques">{d.skills.map((s) => <li>{s}</li>)}</ul>
-    </header>
     <div class="prose post-body">
       <Content />
     </div>
   </article>
 
-  <Next href="/work/bizmatch/" label="BizMatch case study" />
+  <Next href={d.next?.href ?? '/work/bizmatch/'} label={d.next?.label ?? 'BizMatch case study'} />
 </Base>

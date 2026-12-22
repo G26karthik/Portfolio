@@ -1,5 +1,4 @@
-// Products and tools without a page of their own. The five with full pages (REFEREE, AlgoSentinel, FounderOS,
-// Buy or Wait?, Closer) live in src/content/work. Facts come from 29-10-26/ and sources/; only public
+// Products and tools without a page of their own. The main projects, with full pages, live in src/content/work. Facts come from 29-10-26/ and sources/; only public
 // repositories are linked (checked with `gh repo view --json isPrivate`).
 
 export const roles = ['Agents & LLM', 'ML', 'Research', 'Systems', 'Full stack', 'Security'] as const;
@@ -17,14 +16,27 @@ export interface Project {
   roles: Role[];
   repo: string;
   live?: string;
+  post?: string; // a write-up on this site
 }
 
 export const indexProjects: Project[] = [
   {
-    name: 'Ghost Data Still Exists', what: 'An audit agent that checks whether a person\'s deleted data is really gone: it resolves the person across systems, rebuilds each system\'s state at the audit cutoff, finds surviving PII and restore paths, and writes an ordered, cited remediation plan.',
-    who: 'Teams that must prove a deletion request removed a person\'s data.', fact: '1st of 4,650 at HackerRank Orchestrate (Oct 2026) · 503 of 518 first decisions matched the audit engine',
-    stack: ['Python', 'OpenAI tool calling', 'SQLite', 'pytest', 'GitHub Actions'], skills: ['Tool-using agents', 'Deterministic gating', 'Privacy auditing'],
-    roles: ['Agents & LLM', 'Security'], repo: gh('ghost-data-still-exists'),
+    name: 'OPR, Open Presenter Recorder', what: 'A free screen recorder for Windows, macOS and Linux, built in Rust. It records the screen, camera and sound into small MP4 files, with no account and no watermark.',
+    who: 'Anyone who records lessons, demos or talks.', fact: 'Files 31% smaller than OBS at about equal sharpness, over 158 benchmark runs',
+    stack: ['Rust', 'Hardware video encoding', 'GitHub Actions'], skills: ['Desktop software', 'Video encoding', 'Crash recovery', 'Benchmarking'],
+    roles: ['Systems'], repo: gh('opr'),
+  },
+  {
+    name: 'FlowGuard', what: 'Predicts how fluid moves through rock or soil with a neural network in moments, then checks every answer against a conventional physics solver.',
+    who: 'Engineers and researchers who need fast physics predictions they can check.', fact: 'Prediction error cut from 3.3% to 0.76% by correcting the training data',
+    stack: ['Python', 'PyTorch', 'Fourier neural operators'], skills: ['Scientific machine learning', 'Numerical methods', 'Uncertainty checks'],
+    roles: ['ML', 'Research'], repo: gh('flowguard'), live: 'https://g26karthik.github.io/flowguard/',
+  },
+  {
+    name: 'OffsetProof', what: 'A live order pipeline that I break on purpose, with crashes, outages and bad messages, to check that no order is lost or counted twice.',
+    who: 'Teams that run payments or orders on Kafka.', fact: '25/25 trials passed, about 10,000 events each',
+    stack: ['Python', 'Kafka', 'PostgreSQL', 'Prometheus', 'FastAPI', 'Docker'], skills: ['Fault injection', 'Data streaming', 'Reliability testing'],
+    roles: ['Systems'], repo: gh('offsetproof'),
   },
   {
     name: 'Setu', what: 'Turns WhatsApp and SMS stock updates into shortage forecasts and transfer recommendations. A person approves every transfer.',
@@ -52,7 +64,7 @@ export const indexProjects: Project[] = [
   },
   {
     name: 'Grounded Support Triage', what: 'Reads a support ticket, finds the answer in the product docs, checks the citations, then replies or escalates.',
-    who: 'Support teams that want every automated reply grounded in their own documentation.', fact: '774-document corpus, 0–2 LLM calls for a typical ticket',
+    who: 'Support teams that want every automated reply grounded in their own documentation.', fact: 'Ranked 12th globally, HackerRank Orchestrate, May 2026',
     stack: ['Python', 'LangGraph', 'Claude', 'Gemini', 'BM25', 'SentenceTransformers'], skills: ['LangGraph agents', 'Hybrid retrieval', 'Answer verification'],
     roles: ['Agents & LLM'], repo: gh('grounded-support-triage'),
   },
@@ -108,7 +120,7 @@ export const indexProjects: Project[] = [
 
 /** Earlier work, kept on GitHub and listed in one line each. */
 export const archive = [
-  { name: 'Lumina', what: 'Hybrid FAISS + BM25 search with a content-hash embedding cache, ~90% faster re-indexing.', stack: 'Python, FastAPI, FAISS', repo: gh('Lumina-Search'), live: 'https://lumina-search.streamlit.app/' },
+  { name: 'Lumina', what: 'Hybrid FAISS + BM25 search with a content-hash embedding cache, ~90% faster re-indexing.', stack: 'Python, FastAPI, FAISS', repo: gh('Lumina-Search') },
   { name: 'ParkSentinel', what: 'Parking enforcement intelligence over 115,400 violation records: HDBSCAN hotspots and Prophet forecasts.', stack: 'Python, DuckDB, Next.js, Deck.gl', repo: gh('ParkSentinel') },
   { name: 'SupplySentinel', what: 'Three-agent supply-chain risk monitor with a self-correcting confidence loop.', stack: 'Python, Gemini, Cloud Run', repo: gh('SupplySentinel') },
   { name: 'Dermatology Decision Support', what: 'EfficientNet-B0 on HAM10000 with Grad-CAM: 85.8% test accuracy on a lesion-level held-out split, 2.8× faster training.', stack: 'PyTorch, Streamlit', repo: gh('Skin-Disease') },

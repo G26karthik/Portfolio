@@ -1,0 +1,7 @@
+---
+/** A still from the 3D world, one per project, for the pages without the live scene. */
+interface Props { id: string }
+const { id } = Astro.props;
+const still = id === 'referee' ? 'ramaniq' : id;
+---
+{['night', 'day'].map((time) => <img class={`art ${time}`} src={`/still/${still}-${time}.webp`} alt="" width="1920" height="1080" loading="lazy" decoding="async" />)}

@@ -1,0 +1,39 @@
+---
+// The face on the site: an original anime portrait, painted for this page in its own colours.
+// The picture has empty eyes. The irises are drawn over it so they can look at the pointer,
+// and a thin strip of lashes and hair goes back on top of them.
+const eye = 'M444 575C462 566 486 561 512 563C538 565 558 576 573 592C554 599 530 602 508 600C482 597 460 588 444 573Z';
+const eyes = [
+  { id: 'fc-green', stops: ['#6fe9b4', '#16a06c', '#074a34', '#021a13'], skin: '#6d5e66' },
+  { id: 'fc-ember', stops: ['#ffd48a', '#ff8a2a', '#b03a08', '#2c0803'], skin: '#24161f', flip: true },
+];
+---
+
+<div class="face" data-face role="img" aria-label="Painted anime portrait: silver hair, one green eye, one orange eye and a dark green scarf, in falling snow">
+  <img src="/face/face-960.webp" srcset="/face/face-480.webp 480w, /face/face-960.webp 960w" sizes="(max-width: 700px) 148px, 264px" width="960" height="960" alt="" fetchpriority="high" />
+  <svg viewBox="262.47 269.14 666.63 666.63" aria-hidden="true">
+    <defs>
+      {eyes.map((e) => (
+        <radialGradient id={e.id} cy=".7" r=".72">{e.stops.map((c, i) => <stop offset={[0, 0.32, 0.72, 1][i]} stop-color={c} />)}</radialGradient>
+      ))}
+      <clipPath id="fc-eye"><path d={eye} /></clipPath>
+    </defs>
+    <g transform="rotate(-4.87 600 640)">
+      {eyes.map((e) => (
+        <g transform={e.flip ? 'translate(1200 0) scale(-1 1)' : undefined} clip-path="url(#fc-eye)">
+          <g class:list={['face-iris', e.flip && 'flip']}>
+            <circle cx="511" cy="574" r="27" fill={`url(#${e.id})`} />
+            <circle cx="511" cy="574" r="16.5" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="14" stroke-dasharray=".6 2.1" />
+            <circle cx="511" cy="574" r="15" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="10" stroke-dasharray="1.1 2.6" />
+            <circle cx="511" cy="574" r="26" fill="none" stroke="#02060a" stroke-width="4" />
+            <circle cx="511" cy="574" r="9" fill="#010203" />
+            <ellipse cx="502" cy="571" rx="3.4" ry="4" fill="#fff" opacity=".9" />
+            <circle cx="520" cy="585" r="2" fill="#fff" opacity=".35" />
+          </g>
+          <path class="face-lid" d="M436 552H582V604C540 612 480 610 436 588Z" fill={e.skin} stroke="#07060c" stroke-width="7" />
+        </g>
+      ))}
+    </g>
+    <image href="/face/lids.webp" x="429.13" y="544.36" width="330.46" height="71.43" preserveAspectRatio="none" />
+  </svg>
+</div>

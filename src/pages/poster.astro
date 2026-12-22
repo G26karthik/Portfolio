@@ -1,46 +1,38 @@
 ---
-// Render target for scripts/posters.mjs (OG images). Not linked, not indexed.
-import '@fontsource/gloock';
-import '@fontsource-variable/geist-mono';
+// Render target for scripts/posters.mjs: the share cards. Not linked, not indexed.
+import '@fontsource-variable/geist';
 import '../styles/global.css';
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <title>Poster</title>
     <style>
-      body { width: 1200px; height: 630px; overflow: hidden; }
-      #field { position: absolute; width: 1200px; height: 630px; opacity: 1; }
-      .pcard { position: absolute; inset: 0; padding: 56px 64px; display: grid; align-content: space-between; z-index: 1; }
-      .pcard h1 { font: 400 104px / 0.9 var(--display); letter-spacing: -0.03em; max-width: 8ch; margin-bottom: 18px; }
-      .pcard h1.long { font-size: 76px; }
-      .pcard > div { max-width: 560px; }
-      .pcard .m { font: 500 22px var(--mono); color: var(--carmine-ink); letter-spacing: 0.04em; }
-      .pcard .k { font: 500 18px var(--mono); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+      body { width: 1200px; height: 630px; overflow: hidden; background: #0b1024; color: #fff; }
+      img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100%; }
+      div { position: absolute; inset: 0; padding: 0 56px 52px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(90deg, #0b1024 8%, #0b1024c4 38%, #0b102400 66%); }
+      h1 { font-size: 96px; font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; margin: 0; max-width: 680px; }
+      p { font-size: 34px; line-height: 1.25; margin: 22px 0 0; max-width: 560px; }
+      p + p { position: absolute; left: 56px; top: 44px; font-size: 28px; font-weight: 600; margin: 0; }
     </style>
   </head>
   <body>
-    <canvas id="field"></canvas>
-    <div class="pcard">
-      <p class="k"><span data-k></span><span>g26karthik.dev</span></p>
-      <div><h1 data-t></h1><p class="m" data-m></p></div>
+    <img alt="" />
+    <div>
+      <h1></h1>
+      <p></p>
+      <p>g26karthik.dev</p>
     </div>
     <script>
-      import { createField } from '../three/field';
-      import type { Shape } from '../three/specimens';
-
       const q = new URLSearchParams(location.search);
-      const t = document.querySelector('[data-t]')!;
-      t.textContent = q.get('title') ?? '';
-      t.classList.toggle('long', t.textContent.length > 12);
-      document.querySelector('[data-k]')!.textContent = q.get('kicker') ?? '';
-      document.querySelector('[data-m]')!.textContent = q.get('metric') ?? '';
-      const f = createField(document.getElementById('field') as HTMLCanvasElement, { count: 160000, dpr: 2, still: true });
-      f.setShape((q.get('shape') ?? 'noise') as Shape, Number(q.get('offset') ?? 1.7));
-      setTimeout(() => document.documentElement.setAttribute('data-ready', ''), 300);
+      document.querySelector('h1')!.textContent = q.get('title') ?? '';
+      document.querySelector('p')!.textContent = q.get('metric') ?? '';
+      const pic = document.querySelector('img')!;
+      pic.src = `/still/${q.get('art') ?? 'hero'}-night.webp`;
+      pic.decode().then(() => document.documentElement.setAttribute('data-ready', ''));
     </script>
   </body>
 </html>

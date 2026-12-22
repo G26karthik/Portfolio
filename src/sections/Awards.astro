@@ -1,0 +1,19 @@
+---
+// Three facts, hung up as baubles. Each one opens the page it comes from.
+import Drift from '../components/Drift.astro';
+
+const facts: [string, string, string][] = [
+  ['102', 'open source contributions merged into PyTorch, Ruff, pandas, mem0 and others', '/open-source/'],
+  ['3', 'first-author research papers, one accepted at IEEE RAIT 2027', '/research/'],
+  ['2,720', 'rating on LeetCode. That is Guardian, the top 0.06%', '/achievements/'],
+];
+---
+
+<section class="awards" data-cover aria-label="Open source, research and contests">
+  <Drift />
+  <div class="wrap">
+    <ul class="baubles">
+      {facts.map(([n, text, href]) => <li><a href={href}><span class="hang"><b>{n}</b></span> <span class="bauble-text">{text}</span></a></li>)}
+    </ul>
+  </div>
+</section>

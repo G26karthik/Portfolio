@@ -5,6 +5,7 @@ dist
 *.local
 portrait-original.jpg
 .env
+.dev.vars
 .wrangler
 
 sources/
@@ -12,5 +13,7 @@ sources/
 29-10-26/
 Professional Information GKK.txt
 REPOSITORY_REPORT.md
+UPDATES.md
+WhatsApp Image*
 OSS_PULL_REQUESTS.md
 .serena/

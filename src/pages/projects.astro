@@ -3,63 +3,47 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import Work from '../sections/Work.astro';
-import { getCollection } from 'astro:content';
 import { indexProjects, archive, roles } from '../data/projects';
-
-const work = await getCollection('work');
-const cases = work.filter((w) => w.data.kind === 'case').length;
-const products = work.filter((w) => w.data.kind === 'product').length;
-const more = indexProjects.length;
 ---
 
-<Base title="Projects" description={`${cases} case studies, ${products} featured products and ${more} more public products and tools across agents, ML, research, systems and full stack, each with its stack and skills.`} shape="lattice">
-  <PageHead title="Projects" lede={`${cases} case studies, ${products} featured products and ${more} more things I have built and shipped. Each shows what it does, who it is for, its stack and the skills behind it.`} />
+<Base title="Projects" description="Products and systems G. Karthik Koundinya has built: AI agents that check their work, matching records at scale, a free screen recorder and developer tools.">
+  <PageHead slot="head" title="Projects" lede="AI agents, machine learning systems and developer tools that I designed and built. Open any of them for the problem, the design and the results." />
 
   <div class="wrap stack">
-    <section aria-labelledby="cases-title">
-      <h2 id="cases-title">Case studies</h2>
-      <p>Deep technical write-ups: a competition solution and a research paper, with the reasoning behind the result. The <a class="link" href="/writing/amazon-ml-challenge-2026/">Amazon ML Challenge engineering post</a> goes further.</p>
-      <Work kind="case" />
-    </section>
-
-    <section aria-labelledby="products-title">
-      <h2 id="products-title">Featured products</h2>
-      <p>Systems I built and shipped, with measured results.</p>
-      <Work kind="product" />
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Main projects</h2>
+      <Work only={['ghost-data', 'bizmatch', 'founderos', 'algosentinel', 'closer', 'buy-or-wait']} />
     </section>
 
     <section aria-labelledby="index-title">
-      <h2 id="index-title">More products and tools</h2>
-      <p>Public repositories only. Filter by the kind of work.</p>
+      <h2 id="index-title">More projects</h2>
+      <p>From a screen recorder in Rust to a Kafka test lab. The code for every one is public; open a row for the details.</p>
       <div class="filters" data-filters="index-list" role="group" aria-label="Filter projects by area">
-        <button type="button" data-filter="all" aria-pressed="true">All {more}</button>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
         {roles.map((r) => <button type="button" data-filter={r} aria-pressed="false">{r}</button>)}
       </div>
-      <ul class="cards" id="index-list">
+      <ul class="shelf" id="index-list">
         {indexProjects.map((p) => (
           <li data-tags={p.roles.join('|')}>
-            <article class="card">
-              <span class="kick">{p.roles.join(', ')}</span>
-              <h3>{p.name}</h3>
-              <p>{p.what}</p>
-              <p class="who"><b>For</b> {p.who}</p>
-              <p class="fact">{p.fact}</p>
-              <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
-              <p class="skills"><b>Skills</b> {p.skills.join(', ')}</p>
-              <span class="card-links">
+            <details name="shelf">
+              <summary><h3>{p.name}</h3><span>{p.what}</span></summary>
+              <dl>
+                <div><dt>For</dt><dd>{p.who}</dd></div>
+                <div><dt>Worth knowing</dt><dd>{p.fact}</dd></div>
+                <div><dt>Built with</dt><dd>{p.stack.join(', ')}</dd></div>
+                <div><dt>Skills</dt><dd>{p.skills.join(', ')}</dd></div>
+              </dl>
+              <p class="card-links">
                 {p.live && <a class="go" href={p.live} target="_blank" rel="noopener">Live demo</a>}
+                {p.post && <a class="go" href={p.post}>Write-up</a>}
                 <a class="go" href={p.repo} target="_blank" rel="noopener">Code</a>
-              </span>
-            </article>
+              </p>
+            </details>
           </li>
         ))}
       </ul>
-    </section>
-
-    <section aria-labelledby="archive-title">
-      <h2 id="archive-title">Archive</h2>
       <details class="archive">
-        <summary>{archive.length} earlier projects, one line each</summary>
+        <summary>Earlier projects, one line each</summary>
         <ul>
           {archive.map((a) => (
             <li>

@@ -4,53 +4,52 @@ import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { papers, notes } from '../data/research';
 
+const qnc = papers.find((p) => p.id === 'qnc')!;
 const article = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
-  headline: papers[0].title,
-  author: [{ '@type': 'Person', name: 'G Karthik Koundinya' }, { '@type': 'Person', name: 'Puja S Prasad' }, { '@type': 'Person', name: 'Pankaj Kumar' }, { '@type': 'Person', name: 'Partha Pratim Roy' }],
+  headline: qnc.title,
+  author: [{ '@type': 'Person', name: 'G. Karthik Koundinya' }, { '@type': 'Person', name: 'Puja S Prasad' }, { '@type': 'Person', name: 'Pankaj Kumar' }, { '@type': 'Person', name: 'Partha Pratim Roy' }],
   url: 'https://g26karthik.dev/research#qnc',
-  creativeWorkStatus: papers[0].status,
+  creativeWorkStatus: qnc.status,
 };
 ---
 
 <Base
   title="Research"
-  description="Three first-author papers: a quantum ML paper submitted to Expert Systems with Applications, low-bit quantization of Indic language models at RAIT 2027, and sensitive-data leakage in LLM coding agents at DAI 2026. Plus KVQuant Lab and TraceWarrant."
-  shape="qnc"
+  description="Three first-author papers: low-bit quantization of Indic language models, accepted at IEEE RAIT 2027; quantum machine learning; and sensitive-data leakage in LLM coding agents. Plus KVQuant Lab and TraceWarrant."
   jsonld={article}
 >
-  <PageHead title="Research" lede="Three first-author papers across quantum ML, LLM quantization and coding-agent security, plus two public research repositories on systems and evaluation." />
+  <PageHead slot="head" title="Research" lede="Three first-author papers. One is accepted at IEEE RAIT 2027: it makes AI models for Indian languages small enough for ordinary computers. The others are on quantum machine learning and on what coding agents give away." />
 
   <div class="wrap stack">
     <div class="papers">
-    {papers.map((p) => (
-      <article class="paper" id={p.id} data-reveal>
-        <div>
-          <p class="meta"><span class="st">{p.status}</span><span>{p.venue}</span></p>
-          <h2>{p.title}</h2>
-          <p class="authors">{p.authors}</p>
-          <ul class="tags">{p.topics.map((t) => <li>{t}</li>)}</ul>
-          {p.links.length > 0 && (
-            <p class="acts">{p.links.map((l) => <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>)}</p>
-          )}
-        </div>
-        <div>{p.abstract.map((t) => <p>{t}</p>)}</div>
-      </article>
-    ))}
+      {papers.map((p) => (
+        <article class="job" id={p.id}>
+          <header>
+            <p class="st">{p.status}</p>
+            <p class="org">{p.venue}</p>
+          </header>
+          <div>
+            <h2>{p.ask}</h2>
+            <p class="lead">{p.title}</p>
+            <p>{p.abstract[0]}</p>
+            <details class="fold">
+              <summary>Read the rest</summary>
+              {p.abstract.slice(1).map((t) => <p>{t}</p>)}
+              <p class="built">{p.authors}. Topics: {p.topics.join(', ')}.</p>
+            </details>
+            {p.links.map((l) => <p><a class="link" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a></p>)}
+          </div>
+        </article>
+      ))}
     </div>
 
     <section aria-labelledby="more-title">
-      <h2 id="more-title">More research, in public.</h2>
-      <div class="notes">
-        {notes.map((n) => (
-          <a class="note" href={n.href} target="_blank" rel="noopener" data-reveal>
-            <span class="tag">{n.kind}</span>
-            <h3>{n.name}</h3>
-            <p>{n.text}</p>
-          </a>
-        ))}
-      </div>
+      <h2 id="more-title">Smaller studies, in public</h2>
+      <ul class="rows small">
+        {notes.map((n) => <li><a href={n.href} target="_blank" rel="noopener"><b>{n.name}</b><span>{n.text}</span></a></li>)}
+      </ul>
     </section>
   </div>
 

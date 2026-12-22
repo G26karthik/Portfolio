@@ -11,11 +11,12 @@ const work = defineCollection({
     title: z.string(),
     kicker: z.string(),
     hook: z.string(),
+    // the same project for someone who has never heard of any of this
+    plain: z.object({ problem: z.string(), built: z.string(), result: z.string() }),
     users: z.string().optional(), // who a product is for
     placement: z.string().optional(),
     year: z.number(),
     order: z.number(),
-    specimen: z.enum(['bizmatch', 'parallax', 'qnc', 'router', 'nishchay', 'triage']),
     field: z.string(),
     role: z.string(),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).min(3).max(4),
@@ -36,6 +37,7 @@ const writing = defineCollection({
     minutes: z.number(),
     og: z.string().default('home'), // an image in public/og
     skills: z.array(z.string()).min(3),
+    next: z.object({ href: z.string(), label: z.string() }).optional(), // the link at the foot of the post
   }),
 });
 

@@ -1,28 +1,28 @@
 # G. Karthik Koundinya
 
-> AI engineer and researcher based in Hyderabad, India. I build agents, retrieval and ML systems that hold up on held-out data, and I research LLM quantization, quantum ML and coding-agent security. Open to applied AI and ML roles.
+> AI engineer and final-year student in Hyderabad, India. I build AI agents and machine learning systems that run in real products, and I research LLM quantization, quantum ML and coding-agent security. Open to applied AI and ML roles.
 
 Headline results (verified 2026-12-22):
-- 1st of 4,650 at HackerRank Orchestrate, October 2026 edition (about 50,000 registered), with Ghost Data Still Exists, a data-deletion audit agent.
+- Won HackerRank Orchestrate, an international agentic AI hackathon, in October 2026 with Ghost Data, an AI agent that finds the copies of personal data a company forgot to delete.
 - 38th of 32,000+ teams, Amazon ML Challenge 2026 (team lead); Amazon invited the team to its Applied Scientist Intern interview.
-- Three first-author papers: quantum ML (submitted to Expert Systems with Applications, Elsevier), low-bit quantization of Indic language models (RAIT 2027, IIT (ISM) Dhanbad, under review) and sensitive-data leakage in LLM coding agents (DAI 2026 AI Paper Track, under revision).
-- 106 open-source contributions: 102 merged pull requests across 64 projects with 557K+ combined stars (including PyTorch, Ruff, pandas, mem0, Hindsight, libuv and Sentence Transformers), plus 4 fixes that maintainers landed with credit (Langfuse, PyTensor, PyMC, libunftp).
+- Three first-author papers: low-bit quantization of Indic language models (accepted at IEEE RAIT 2027, IIT (ISM) Dhanbad), quantum ML (manuscript under revision for journal resubmission) and sensitive-data leakage in LLM coding agents (manuscript under revision for resubmission).
+- 106 open source contributions: 102 merged across 64 projects with 557K+ combined stars (including PyTorch, Ruff, pandas, mem0, Hindsight, libuv and Sentence Transformers), plus 4 fixes that maintainers landed with credit (Langfuse, PyTensor, PyMC, libunftp).
 - Security: listed in the Langfuse Responsible Disclosure Hall of Fame (Jul 2026), and credited as reporter of GHSA-j22j-w4x4-3f6x, a high-severity advisory in Kinto (published 2026-11-23; patched in 26.6.0).
-- Experience: AI Engineer Intern at RamanIQ (Aug to Oct 2026), Tech Intern at Hecta Proptech (Jun to Jul 2026) and Full Stack Engineering Intern at chkchk (Jan to Apr 2026).
+- Now: AI Research Engineer (contract) at Generic Insight (since Nov 2026), building AI knowledge assistants for venture capital firms; Research Intern at IIT (ISM) Dhanbad (since Oct 2026), quantum circuits, with Prof. Partha Pratim Roy.
+- Before: AI Engineer Intern at RamanIQ (Aug to Oct 2026), built an internal autonomous system that reviews batches of research papers in parallel; Tech Intern at Hecta Proptech (Jun to Jul 2026), trained and deployed three machine learning models on a website that serves 5,000+ people daily; Full Stack Engineering Intern at chkchk (Jan to Apr 2026), built the hiring marketplace app for the entertainment industry.
 - Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103) and SQL AI Developer Associate (DP-800), Oracle OCI Generative AI Professional, and 23 certifications in all.
 - CodeChef 6★ 2483, LeetCode Guardian 2,720.
 
 ## Pages
-- [Home](https://g26karthik.dev/): the overview and a hub linking every page below.
-- [Projects](https://g26karthik.dev/projects): 2 case studies, 5 featured products and 14 more products and tools, each with its stack and skills, plus a short archive.
+- [Home](https://g26karthik.dev/): a short walkthrough of my best work.
+- [Projects](https://g26karthik.dev/projects): AI agents, machine learning systems and developer tools, each with the problem, the design and the results. Includes OPR (a screen recorder in Rust), FlowGuard (a checked neural PDE solver) and OffsetProof (a Kafka reliability lab).
 - [Experience](https://g26karthik.dev/experience): every role with all of its work, and education.
-- [Open source](https://g26karthik.dev/open-source): every merged pull request, fixes credited by maintainers, the Langfuse security Hall of Fame entry, the Kinto advisory credit and GitHub activity.
+- [Open source](https://g26karthik.dev/open-source): every open source contribution, fixes credited by maintainers, the Langfuse security Hall of Fame entry, the Kinto advisory credit and GitHub activity.
 - [Research](https://g26karthik.dev/research): the three papers, KVQuant Lab and TraceWarrant.
 - [Achievements](https://g26karthik.dev/achievements): placements, competitive programming and curated certifications.
-- [Writing](https://g26karthik.dev/writing): engineering write-ups, starting with [the Amazon ML Challenge 2026 solution](https://g26karthik.dev/writing/amazon-ml-challenge-2026/), a 12-minute post with architecture and leaderboard diagrams.
-- Case studies: [BizMatch](https://g26karthik.dev/work/bizmatch/) (Amazon ML Challenge 2026) and [QNC](https://g26karthik.dev/work/qnc/) (quantum ML paper).
+- [Writing](https://g26karthik.dev/writing): engineering write-ups: [the agent that won HackerRank Orchestrate](https://g26karthik.dev/writing/hackerrank-orchestrate-october-2026/) and [the Amazon ML Challenge 2026 solution](https://g26karthik.dev/writing/amazon-ml-challenge-2026/).
+- Case studies: [Ghost Data](https://g26karthik.dev/work/ghost-data/) (HackerRank Orchestrate winner), [BizMatch](https://g26karthik.dev/work/bizmatch/) (Amazon ML Challenge 2026) and [QNC](https://g26karthik.dev/work/qnc/) (quantum ML paper).
 - Products: [REFEREE](https://g26karthik.dev/work/referee/), [AlgoSentinel](https://g26karthik.dev/work/algosentinel/), [FounderOS](https://g26karthik.dev/work/founderos/), [Buy or Wait?](https://g26karthik.dev/work/buy-or-wait/) and [Closer](https://g26karthik.dev/work/closer/).
-- [Ask about my work](https://g26karthik.dev/corpus.json): the passage corpus behind the on-site "Ask" feature (JSON).
 
 ## Contact
 - Email: Karthikofficialmain@gmail.com

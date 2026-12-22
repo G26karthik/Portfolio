@@ -18,7 +18,6 @@ const query = `query($login: String!) {
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
-      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
   }
 }`;
@@ -46,9 +45,16 @@ const languages = [...bytes.values()]
   .slice(0, 6)
   .map((l) => ({ name: l.name, color: l.color, pct: Math.round((l.size / total) * 1000) / 10 }));
 
-const days = u.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
+// The chart comes from the public profile page, so the site shows what a visitor sees on GitHub (the API leaves some contributions out).
+const page = await (await fetch(`https://github.com/users/${LOGIN}/contributions`)).text();
+const texts = new Map([...page.matchAll(/<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]));
+const days = [...page.matchAll(/<td[^>]*\bdata-date="([^"]+)"[^>]*>/g)]
+  .map(([tag, date]) => ({ date, level: Number(tag.match(/data-level="(\d)"/)[1]), count: parseInt(texts.get(tag.match(/\bid="([^"]+)"/)[1]).replace(/,/g, '')) || 0 }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+const contributions = Number(page.match(/([\d,]+)\s+contributions?\s+in the last year/)[1].replace(/,/g, ''));
+if (days.length < 364 || days.reduce((a, d) => a + d.count, 0) !== contributions) throw new Error('GitHub changed its contributions page: the days do not add up to its total');
 let streak = 0, best = 0;
-for (const d of days) { streak = d.contributionCount ? streak + 1 : 0; best = Math.max(best, streak); }
+for (const d of days) { streak = d.count ? streak + 1 : 0; best = Math.max(best, streak); }
 
 const out = {
   asOf: new Date().toISOString().slice(0, 10),
@@ -58,15 +64,14 @@ const out = {
   stars: u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0),
   followers: u.followers.totalCount,
   mergedPRs: u.mergedPRs.totalCount,
-  contributions: u.contributionsCollection.contributionCalendar.totalContributions,
+  contributions,
   commits: u.contributionsCollection.totalCommitContributions,
   prs: u.contributionsCollection.totalPullRequestContributions,
   longestStreak: best,
-  activeDays: days.filter((d) => d.contributionCount > 0).length,
+  activeDays: days.filter((d) => d.count > 0).length,
   languages,
-  // one count per day, oldest first, for the heatmap
-  calendar: { start: days[0].date, counts: days.map((d) => d.contributionCount) },
+  // one count per day, oldest first, and GitHub's own colour level for it (0 to 4), for the contribution chart
+  calendar: { start: days[0].date, counts: days.map((d) => d.count), levels: days.map((d) => d.level).join('') },
 };
-console.assert(out.calendar.counts.length >= 364, 'calendar should cover a year');
 writeFileSync('src/data/github.json', JSON.stringify(out, null, 1) + '\n');
 console.log(`github.json: ${out.contributions} contributions, ${out.repos} repos, ${out.mergedPRs} merged PRs, as of ${out.asOf}`);

@@ -1,12 +1,15 @@
 ---
 kind: product
 title: "REFEREE"
-kicker: "Built at RamanIQ · Claim verification for research papers"
-hook: "Reads a research paper, lists its main claims, runs a test for each one and writes a two-page reviewer page: Verified, or Not verified with a reason."
+kicker: "Built at RamanIQ · Reviews research papers in batches"
+hook: "An autonomous system that reviews a whole batch of research papers in parallel and shows, with evidence, which claims hold up."
+plain:
+  problem: "A paper can claim anything. Reviewers rarely have time to run its experiments again."
+  built: "An internal autonomous system that reviews an entire batch of papers in parallel. For each paper it lists the main claims, runs a test for each one, and hands the reviewer two pages: verified, or not verified and why. Every verdict links to the recorded run behind it."
+  result: "About 87% accuracy on reproduction evaluations. I built it at RamanIQ, an AI startup."
 users: "Reviewers and researchers who want a paper's claims checked against recorded runs. It assists a human reviewer and never decides a paper's fate."
 year: 2026
 order: 3
-specimen: triage
 field: "a paper's claims funnelling through tests to one reviewer page"
 role: "AI Engineer Intern at RamanIQ"
 metrics:

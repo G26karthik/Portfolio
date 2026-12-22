@@ -1,0 +1,19 @@
+---
+// One stop on the walk through the city: a sign with snow on top, beside the globe it is about.
+import Drift from './Drift.astro';
+
+interface Props { stop: string; right?: boolean; title: string; line?: string; href: string; link: string }
+const { stop, right, title, line, href, link } = Astro.props;
+---
+
+<section class:list={['stop', { right }]} data-stop={stop}>
+  <div class="wrap">
+    <article class="panel">
+      <Drift />
+      <h2>{title}</h2>
+      {line && <p class="panel-line">{line}</p>}
+      <slot />
+      <a class="btn solid" href={href}>{link}</a>
+    </article>
+  </div>
+</section>

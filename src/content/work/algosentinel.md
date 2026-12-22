@@ -2,11 +2,14 @@
 kind: product
 title: "AlgoSentinel"
 kicker: "Personal project · Agentic code review"
-hook: "Audits pull requests for complexity regressions by profiling the old and new function in a Docker sandbox across growing inputs, then posts a review backed by the fitted growth curve."
+hook: "Checks pull requests for code that gets slow as the data grows. It runs the old and the new version on bigger and bigger inputs, then posts a review with the measured curve."
+plain:
+  problem: "Code that is fast on small data can crawl on big data, and ordinary tests never notice."
+  built: "A reviewer for pull requests. It runs the old and the new version of a function on bigger and bigger inputs, draws the curve, and posts a review if the new one will slow down."
+  result: "It got all 5 of its test cases right."
 users: "Maintainers reviewing performance-sensitive changes, where a function quietly goes from O(n) to O(n²), still passes its unit tests and only falls over at scale in production."
 year: 2026
 order: 4
-specimen: parallax
 field: "timings at growing input sizes fitting a growth curve"
 role: "Built end to end"
 metrics:

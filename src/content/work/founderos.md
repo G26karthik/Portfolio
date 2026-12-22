@@ -2,12 +2,15 @@
 kind: product
 title: "FounderOS"
 kicker: "Ambient Intelligence Hackathon · Voice-first AI chief of staff"
-hook: "A voice-first AI chief of staff for solo founders: it turns spoken thoughts into decisions, tasks and ideas, keeps them in semantic memory and answers questions about what the founder said."
+hook: "Talk to it and it turns what you say into decisions, tasks and ideas. Later, ask it anything you told it. Made for founders who work alone."
+plain:
+  problem: "Founders who work alone think out loud, and most of it is forgotten by evening."
+  built: "A voice assistant. You talk; it pulls out the decisions, tasks and ideas and files them. Later you can ask about anything you told it, and it answers from what you said."
+  result: "2nd prize at the Ambient Intelligence Hackathon, May 2026. It is live and you can try it."
 users: "Solo founders who think out loud and want what they said to become a timeline of decisions, tasks and patterns, with full control over what is remembered."
 placement: "2nd prize, Ambient Intelligence Hackathon"
 year: 2026
 order: 5
-specimen: router
 field: "one spoken stream splitting into decisions, tasks and ideas"
 role: "Hackathon build, live in production"
 metrics:

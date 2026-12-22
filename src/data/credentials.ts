@@ -1,15 +1,14 @@
-// Placements are verified results (29-10-26 rules + UPDATES.md); state them plainly.
-// The first four are featured on /achievements; the rest sit in a compact list.
+// Placements are verified results (29-10-26 rules + UPDATES.md). `title` and `line` are what /achievements says;
+// `rank`, `of`, `event` and `note` keep the exact record.
 
 export const placements = [
-  { rank: '1st', of: '4,650', event: 'HackerRank Orchestrate, Oct 2026', note: 'About 50,000 registered. Won with Ghost Data Still Exists, a data-deletion audit agent.', href: 'https://github.com/G26karthik/ghost-data-still-exists' },
-  { rank: '38th', of: '32,000+ teams', event: 'Amazon ML Challenge 2026', note: 'Team lead. Invited to Amazon’s Applied Scientist Intern interview.' },
-  { rank: '2nd', of: '', event: 'Ambient Intelligence Hackathon, May 2026', note: 'Prize for FounderOS, a voice-first AI chief of staff.' },
-  { rank: '4th', of: 'in India', event: 'CodeChef, 6★, rating 2483', note: '28th globally.', href: 'https://www.codechef.com/users/g26karthikk' },
-  { rank: '2,720', of: '', event: 'LeetCode Guardian', note: 'Top 0.06%, 575 of 888,637.', href: 'https://leetcode.com/u/G26KarthikK/' },
-  { rank: 'Finalist', of: '', event: 'VoiceHack 2026, ML track', note: 'Top-20 finalist of 326 applicants with Call Quality Auto-Flagger.' },
-] as { rank: string; of: string; event: string; note: string; href?: string }[];
-export const featuredPlacements = 4;
+  { title: 'Won HackerRank Orchestrate', line: 'First place in an international agentic AI hackathon, with about 50,000 people registered. October 2026.', rank: 'Winner', of: '', event: 'HackerRank Orchestrate, Oct 2026', note: 'About 50,000 registered. Won with Ghost Data Still Exists, a data-deletion audit agent.', href: '/writing/hackerrank-orchestrate-october-2026/' },
+  { title: 'Ranked 38th at the Amazon ML Challenge', line: 'Out of 32,000+ teams, leading a team of four on free cloud credits and one laptop. Amazon then invited me to interview for its Applied Scientist internship.', rank: '38th', of: '32,000+ teams', event: 'Amazon ML Challenge 2026', note: 'Team lead. Invited to Amazon’s Applied Scientist Intern interview.', href: '/writing/amazon-ml-challenge-2026/' },
+  { title: 'Second prize, Ambient Intelligence Hackathon', line: 'For FounderOS, an AI chief of staff that founders talk to by voice. May 2026.', rank: '2nd', of: '', event: 'Ambient Intelligence Hackathon, May 2026', note: 'Prize for FounderOS, a voice-first AI chief of staff.', href: '/work/founderos/' },
+  { title: '6★ on CodeChef', line: '4th in India and 28th in the world, with a rating of 2483.', rank: '4th', of: 'in India', event: 'CodeChef, 6★, rating 2483', note: '28th globally.', href: 'https://www.codechef.com/users/g26karthikk' },
+  { title: 'Guardian on LeetCode', line: 'A 2,720 rating, in the top 0.06% of everyone who competes there.', rank: '2,720', of: '', event: 'LeetCode Guardian', note: 'Top 0.06%, 575 of 888,637.', href: 'https://leetcode.com/u/G26KarthikK/' },
+  { title: 'Finalist, VoiceHack 2026', line: 'Reached the final of the machine learning track with Call Quality Auto-Flagger.', rank: 'Finalist', of: '', event: 'VoiceHack 2026, ML track', note: 'Top-20 finalist of 326 applicants with Call Quality Auto-Flagger.' },
+] as { title: string; line: string; rank: string; of: string; event: string; note: string; href?: string }[];
 
 /** "of 4,650" for counts, the text itself for anything else. */
 export const ofText = (of: string) => (/^\d/.test(of) ? `of ${of}` : of);

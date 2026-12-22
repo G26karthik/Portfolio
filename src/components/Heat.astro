@@ -1,0 +1,24 @@
+---
+import gh from '../data/github.json';
+import { heatmap } from '../lib/heatmap';
+
+const h = heatmap(gh.calendar);
+---
+
+<div class="heat-box" data-heat>
+  <p class="heat-title">{gh.contributions.toLocaleString('en')} contributions in the last year</p>
+  <div class="heat-frame">
+    <div class="heat-scroll" tabindex="0" role="group" aria-label="GitHub contribution chart. Use the arrow keys to read each day.">
+      <svg class="heat" viewBox={`0 0 ${h.width} ${h.height}`} aria-hidden="true">
+        {h.months.map((m) => <text x={m.x} y="11">{m.name}</text>)}
+        {h.days.map((d) => <text x="0" y={d.y}>{d.name}</text>)}
+        {h.cells.map((c) => <rect class={`h${c.l}`} x={c.x} y={c.y} width={h.cell} height={h.cell} rx="2" data-t={c.text} />)}
+      </svg>
+    </div>
+    <div class="heat-foot">
+      <a href="https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile">Learn how GitHub counts contributions</a>
+      <span class="heat-key">Less <svg viewBox="0 0 62 10" aria-hidden="true">{[0, 1, 2, 3, 4].map((l) => <rect class={`h${l}`} x={l * 13} width="10" height="10" rx="2" />)}</svg> More</span>
+    </div>
+  </div>
+  <p class="heat-tip" data-heat-day aria-live="polite"></p>
+</div>

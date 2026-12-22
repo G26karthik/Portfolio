@@ -1,0 +1,28 @@
+---
+// The walk: the best three things, one stop in the 3D city each. Everything else has its own page.
+import Panel from '../components/Panel.astro';
+import { experience } from '../data/experience';
+
+const did: Record<string, string> = {
+  'Generic Insight': 'Building AI knowledge assistants for venture capital firms.',
+  'IIT (ISM) Dhanbad': 'Researching quantum circuits.',
+  RamanIQ: 'Built an internal autonomous system that reviews whole batches of research papers in parallel.',
+  'Hecta Proptech': 'Trained and deployed three machine learning models on the company’s website. They are live, serving 5,000+ people a day.',
+  chkchk: 'Built a hiring marketplace app for artists in the entertainment industry, as the only full-stack engineer.',
+};
+---
+
+<Panel stop="ghost-data" right title="Won HackerRank Orchestrate" line="(It is an international agentic AI hackathon, with about 50,000 people registered.)" href="/work/ghost-data/" link="See how it works">
+  <p>When you ask a company to delete your data, copies often stay behind in its systems. I built an AI agent that finds those copies and plans how to remove them safely.</p>
+  <p class="hint" data-hint hidden>Drag the globe to spin it. Click it to shake it.</p>
+</Panel>
+
+<Panel stop="hecta" title="Two research roles now, three internships before" href="/experience/" link="See what I built">
+  <ul class="panel-jobs">
+    {experience.map((job) => <li><h3>{job.org}</h3><span>{job.role}, {job.when}</span><p>{did[job.org]}</p></li>)}
+  </ul>
+</Panel>
+
+<Panel stop="bizmatch" right title="Ranked 38th of 32,000+ teams" line="Amazon ML Challenge 2026, leading a team of four." href="/work/bizmatch/" link="See how it works">
+  <p>We built a system that matches the same business across 10 million messy records, using only free cloud credits and one laptop.</p>
+</Panel>

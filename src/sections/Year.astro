@@ -1,0 +1,24 @@
+---
+import Heat from '../components/Heat.astro';
+import { links } from '../data/profile';
+import gh from '../data/github.json';
+---
+
+<section class="stop say" data-stop="year" aria-labelledby="year">
+  <div class="wrap">
+    <div>
+      <h2 id="year">This city is my last year of code</h2>
+      <p>I drew my GitHub history as a city. Each building is one day, and it stands taller when I shipped more: {gh.contributions.toLocaleString('en-US')} contributions over {gh.activeDays} days, alongside my degree.</p>
+      <p class="year-day" data-year-day hidden>Point at a building to see the date and what I shipped.</p>
+    </div>
+  </div>
+</section>
+<section class="activity" data-cover aria-labelledby="activity">
+  <div class="wrap">
+    <div>
+      <h2 id="activity">See my GitHub contributions</h2>
+      <p>My own projects, and <a href="/open-source/">open source contributions</a> to tools like PyTorch, Ruff and pandas. The full record is on <a href={links.github}>my GitHub profile</a>.</p>
+    </div>
+    <Heat />
+  </div>
+</section>
