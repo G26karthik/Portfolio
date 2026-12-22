@@ -13,9 +13,10 @@ const eyes = [
   <img src="/face/face-960.webp" srcset="/face/face-480.webp 480w, /face/face-960.webp 960w" sizes="(max-width: 700px) 148px, 264px" width="960" height="960" alt="" fetchpriority="high" />
   <svg viewBox="262.47 269.14 666.63 666.63" aria-hidden="true">
     <defs>
-      {eyes.map((e) => (
+      {eyes.map((e) => (<>
         <radialGradient id={e.id} cy=".7" r=".72">{e.stops.map((c, i) => <stop offset={[0, 0.32, 0.72, 1][i]} stop-color={c} />)}</radialGradient>
-      ))}
+        <linearGradient id={`${e.id}-lid`} x2="0" y2="1"><stop offset=".4" stop-color="#0d0a12" /><stop offset=".72" stop-color={e.skin} /></linearGradient>
+      </>))}
       <clipPath id="fc-eye"><path d={eye} /></clipPath>
     </defs>
     <g transform="rotate(-4.87 600 640)">
@@ -30,7 +31,7 @@ const eyes = [
             <ellipse cx="502" cy="571" rx="3.4" ry="4" fill="#fff" opacity=".9" />
             <circle cx="520" cy="585" r="2" fill="#fff" opacity=".35" />
           </g>
-          <path class="face-lid" d="M436 552H582V604C540 612 480 610 436 588Z" fill={e.skin} stroke="#07060c" stroke-width="7" />
+          <path class="face-lid" d="M430 540H590V590C560 595 532 598 508 596C482 593 462 584 430 567Z" fill={`url(#${e.id}-lid)`} stroke="#07060c" stroke-width="8" />
         </g>
       ))}
     </g>
