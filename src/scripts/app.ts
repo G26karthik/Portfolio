@@ -1,6 +1,7 @@
 // All page behaviour. Content is complete HTML without this; everything here is enhancement.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { lantern } from './lantern';
 
 // One line to the private visit counter (src/views.ts): this page, and the ?from= name or the site that linked here.
 const ref = document.referrer && new URL(document.referrer).host;
@@ -33,15 +34,8 @@ const saver = (navigator as Navigator & { connection?: { saveData?: boolean } })
 // after the first paint, so building the scene never holds up the words
 if (host && !saver) requestAnimationFrame(() => setTimeout(() => import('./world').then((m) => m.mount(host, reduced))));
 
-// ── The face looks at the pointer ─────────────────────────────────────────
-const face = document.querySelector<HTMLElement>('[data-face]');
-if (face && fine && !reduced) addEventListener('pointermove', (e) => {
-  const r = face.getBoundingClientRect();
-  if (r.bottom < 0) return;
-  const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-  face.style.setProperty('--ex', ((dx / d) * 7 * k).toFixed(2));
-  face.style.setProperty('--ey', ((dy / d) * 5 * k).toFixed(2));
-}, { passive: true });
+// ── A lantern hangs from the mouse pointer ────────────────────────────────
+if (fine && !reduced) lantern();
 
 // ── Smooth scroll ────────────────────────────────────────────────────────
 let lenis: Lenis | null = null;
