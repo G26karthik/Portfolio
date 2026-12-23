@@ -8,7 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "audit": "node scripts/audit-content.mjs",
-    "test": "node --test scripts/views.test.mjs scripts/lantern.test.mjs",
+    "test": "node --test scripts/views.test.mjs scripts/ribbon.test.mjs",
     "views:key": "node scripts/views-key.mjs",
     "posters": "node scripts/posters.mjs",
     "stats": "node scripts/github-stats.mjs",

@@ -1,5 +1,13 @@
 ---
-// The round portrait on the home page: a picture the owner chose, one still image.
+// The portrait on the home page: a picture the owner chose, cut out and lit by the scene behind it (moon on one side,
+// aurora on the other). It stays still; only the snow in front of it and the lights on the crown move.
+const lights: [number, number][] = [[200, 274], [246, 253], [296, 229], [344, 203], [396, 165], [440, 141], [478, 127]]; // on the crown's wire
 ---
 
-<img class="face" src="/face/portrait.webp" width="474" height="474" alt="Anime portrait: white hair, dark red eyes, a black crown of thorns and a red rose on a black coat" fetchpriority="high" />
+<div class="face" role="img" aria-label="Anime portrait: white hair, dark red eyes, a black crown of thorns hung with small Christmas lights, and a red rose on a black coat">
+  <img class="night" src="/face/portrait-night.webp" width="948" height="948" alt="" fetchpriority="high" />
+  <img class="day" src="/face/portrait-day.webp" width="948" height="948" alt="" loading="lazy" />
+  <svg viewBox="0 0 700 700" aria-hidden="true">
+    {lights.map(([x, y], i) => <g style={`--n: ${i}`}><circle cx={x} cy={y + 5} r="17" /><circle cx={x} cy={y + 5} r="5" /></g>)}
+  </svg>
+</div>

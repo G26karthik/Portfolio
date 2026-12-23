@@ -6,7 +6,7 @@ hook: "An AI agent that finds the copies of your data a company forgot to delete
 plain:
   problem: "When you ask a company to delete your data, copies often stay behind in a backup, a support ticket or an analytics tool, and nobody checks."
   built: "An AI agent that finds those copies. It follows one person through every system, finds what is left, and writes a clean-up plan with proof for each step. Ordinary code then checks the plan and sends it back if a fact is wrong."
-  result: "Winner of HackerRank Orchestrate, an international agentic AI hackathon. 518 requests audited in 24 hours."
+  result: "Winner of HackerRank Orchestrate, an international agentic AI hackathon."
 placement: "Winner, HackerRank Orchestrate"
 year: 2026
 order: 0

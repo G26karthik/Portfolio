@@ -1,7 +1,7 @@
 // All page behaviour. Content is complete HTML without this; everything here is enhancement.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { lantern } from './lantern';
+import { ribbon } from './ribbon';
 
 // One line to the private visit counter (src/views.ts): this page, and the ?from= name or the site that linked here.
 const ref = document.referrer && new URL(document.referrer).host;
@@ -34,8 +34,8 @@ const saver = (navigator as Navigator & { connection?: { saveData?: boolean } })
 // after the first paint, so building the scene never holds up the words
 if (host && !saver) requestAnimationFrame(() => setTimeout(() => import('./world').then((m) => m.mount(host, reduced))));
 
-// ── A lantern hangs from the mouse pointer ────────────────────────────────
-if (fine && !reduced) lantern();
+// ── A ribbon of aurora light trails the mouse pointer ─────────────────────
+if (fine && !reduced) ribbon();
 
 // ── Smooth scroll ────────────────────────────────────────────────────────
 let lenis: Lenis | null = null;

@@ -2,10 +2,10 @@
 kind: case
 title: "BizMatch"
 kicker: "Amazon ML Challenge 2026 · Entity resolution"
-hook: "Matches the same business across 10 million messy records, even when the name and address are written differently."
+hook: "Matches records that belong to the same business, even when the name and address are written differently."
 plain:
   problem: "The same business can appear in two databases under different spellings and addresses. Somebody has to work out which records are the same one."
-  built: "A matching system for ~10M messy records. It shortlists the likely matches, compares each pair in 57 ways, and lets language models settle the close calls."
+  built: "A system that works out which records belong to the same business. It shortlists the likely matches, compares each pair in 57 ways, and lets language models settle the close calls."
   result: "Ranked 38th of 32,000+ teams in the Amazon ML Challenge 2026. I led a team of four, and we used only free cloud credits and one laptop."
 placement: "38th of 32,000+ teams"
 year: 2026

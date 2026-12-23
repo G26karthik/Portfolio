@@ -317,7 +317,7 @@ body:has(.world) main { padding: 0; }
 
 .hero { display: flex; align-items: flex-end; min-height: 100svh; padding-block: 96px clamp(40px, 9svh, 96px); }
 .hero > .wrap { position: relative; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; align-items: start; pointer-events: none; }
-.hero .face { width: 264px; margin-top: 4px; }
+.hero .face { width: 372px; margin: -64px 0 0 -76px; }
 .hero h1 { font-size: clamp(48px, 7.8vw, 122px); font-weight: 850; line-height: 0.92; letter-spacing: -0.05em; filter: url(#snowcap-small); }
 @media (min-width: 1100px) { .hero h1 { filter: url(#snowcap); } }
 /* white snow vanishes against a day sky and eats the letters */
@@ -381,15 +381,22 @@ body:has(.world) main { padding: 0; }
 .activity a:not(.btn) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .activity .wrap > div > p:not(.heat-tip) { max-width: 60ch; margin: 18px 0 0; font-size: 1.25rem; line-height: 1.45; }
 
-.face { height: auto; border-radius: 50%; }
+/* the portrait stands in the scene: no frame, the crown lit, snow falling in front of it */
+.face { position: relative; overflow: clip; }
+.face img { display: block; width: 100%; height: auto; }
+.face .day, :root[data-theme='light'] .face .night { display: none; }
+:root[data-theme='light'] .face .day { display: block; }
+.face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.face g { fill: #ffa648; animation: twinkle 3.6s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
+.face g:nth-child(3n + 2) { fill: #4df0a8; }
+.face g:nth-child(3n) { fill: #ff4a5c; }
+.face circle:first-child { opacity: 0.34; filter: blur(6px); }
+@keyframes twinkle { from { opacity: 0.35; } }
+.face::after { content: ''; position: absolute; inset: -180px 0 0; background: radial-gradient(circle at 22px 30px, #fff 1.6px, transparent 2.4px), radial-gradient(circle at 96px 84px, rgb(255 255 255 / 0.8) 1.2px, transparent 2px), radial-gradient(circle at 150px 140px, #fff 2px, transparent 3px), radial-gradient(circle at 58px 160px, rgb(255 255 255 / 0.7) 1px, transparent 1.8px); background-size: 180px 180px; opacity: 0.75; mask-image: linear-gradient(90deg, transparent 12%, #000 34% 66%, transparent 88%); animation: snowfall 9s linear infinite; }
+@keyframes snowfall { to { transform: translate3d(0, 180px, 0); } }
 
-/* the lantern that hangs from the mouse pointer (src/scripts/lantern.ts) */
-.lamp { position: fixed; left: -27px; top: 0; z-index: 90; width: 54px; height: 100px; color: var(--ink); opacity: 0; transform-origin: 50% 0; transition: opacity 0.6s ease; pointer-events: none; }
-.lamp.on { opacity: 1; transition-duration: 0.15s; }
-.lamp::before { content: ''; position: absolute; left: -133px; top: -84px; width: 320px; height: 320px; background: radial-gradient(closest-side, rgb(255 178 88 / 0.44), rgb(255 150 60 / 0.13) 45%, transparent); }
-.lamp svg { position: relative; }
-.lamp.on .lamp-flame { animation: flame 0.7s ease-in-out infinite alternate; transform-origin: 20px 64px; }
-@keyframes flame { to { transform: scale(0.82, 0.9); } }
+/* the aurora ribbon that trails the mouse pointer (src/scripts/ribbon.ts) */
+.ribbon { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; pointer-events: none; }
 
 .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 80px) 36px; list-style: none; margin: 0; padding: 0; }
 .tiles li { grid-column: span 7; }
@@ -499,7 +506,7 @@ body:has(.world) main { padding: 0; }
 }
 @media (max-width: 700px) {
   .hero > .wrap { grid-template-columns: 1fr; gap: 14px; }
-  .hero .face { width: 148px; }
+  .hero .face { width: 224px; margin: 0 0 -26px -34px; }
   .hero h1 { font-size: 17.4vw; }
   .hero-line { margin-top: 26px; }
   .hero-links { margin-top: 20px; }
